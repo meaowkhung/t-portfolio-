@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ d.NAME }} | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans+Thai:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/vendor/css/all.min.css">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+{% if d.BG_VIDEO %}<video id="bg-video" src="{{ d.BG_VIDEO }}" autoplay muted loop playsinline></video>
+{% else %}<canvas id="sky" aria-hidden="true"></canvas>{% endif %}
+<canvas id="sparks" aria-hidden="true"></canvas>
+
+<nav class="nav">
+  <a href="#home">Home</a><a href="#about">About</a><a href="#graphic">Graphic</a>
+  <a href="#motion">Motion</a><a href="#animation">Animation</a><a href="#art">2D Art</a>
+</nav>
+
+<main>
+<section id="home" class="hero">
+  <h1>HELLO!</h1>
+  <p class="sub">Welcome to My Portfolio</p>
+  <ul class="socials">
+    {% for s in d.SOCIALS %}
+    <li><a href="{{ s.url }}" {% if not s.url.startswith('mailto:') %}target="_blank" rel="noopener"{% endif %}
+           aria-label="{{ s.label }}" {% if s.copy %}data-copy="{{ s.copy }}"{% endif %}>
+      <i class="{{ s.icon }}"></i><span>{{ s.tip }}</span></a></li>
+    {% endfor %}
+  </ul>
+  <a class="down" href="#about" aria-label="เลื่อนลง"><i class="fa-solid fa-chevron-down"></i></a>
+</section>
+
+<section id="about" class="about">
+  <div class="about-box reveal">
+    <h2>About Me</h2>
+    {% for p in d.ABOUT %}<p>{{ p }}</p>{% endfor %}
+    <h3>Skills &amp; Programs</h3>
+    <ul class="skills">
+      {% for s in d.SKILLS.values() %}
+      <li>{% if s.img %}<img src="{{ s.img }}" alt="">{% else %}<i class="{{ s.icon }}"></i>{% endif %}<span>{{ s.name }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="badge-stage" id="badge-stage">
+    <svg class="lanyard" aria-hidden="true">
+      <defs><linearGradient id="strap" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff2ea6"/><stop offset="1" stop-color="#5b4bff"/></linearGradient></defs>
+      <path id="strap-l"/><path id="strap-r"/>
+    </svg>
+    <div class="badge" id="badge" tabindex="0" role="button" aria-label="บัตรประจำตัว กดเพื่อพลิก ลากเพื่อหมุน">
+      <span class="clip"></span>
+      <div class="card3d" id="card3d">
+        <div class="face front">
+          <div class="badge-top">CREATIVE PASS</div>
+          <div class="photo">
+            <i class="fa-solid fa-user"></i>
+            <img src="{{ d.PHOTO }}" data-backup="{{ d.PHOTO_BACKUP }}" alt="รูปของ {{ d.NAME }}" referrerpolicy="no-referrer" draggable="false">
+          </div>
+          <strong>{{ d.NAME }}</strong><small>{{ d.ROLE }}</small>
+          <div class="barcode"></div>
+        </div>
+        <div class="face back">
+          <div class="badge-top">SCAN ME</div>
+          <canvas id="qr" width="360" height="360" data-url="{{ d.QR_URL }}"></canvas>
+          <strong>MY PORTFOLIO</strong><small>สแกนเพื่อดูผลงาน</small>
+          <div class="barcode"></div>
+        </div>
+      </div>
+    </div>
+    <p class="hint">ลากหรือปัดเพื่อหมุนบัตร</p>
+  </div>
+</section>
+
+<section id="graphic" class="graphic">
+  <h2 class="title reveal">Graphic Design</h2>
+  {% for cls, items in [('wide', d.GRAPHIC_WIDE), ('tall', d.GRAPHIC_TALL)] %}
+  <div class="frame glow-follow">
+    <div class="strip {{ cls }}" data-speed="{{ 28 if cls == 'wide' else -22 }}">
+      <div class="track">
+        {% for g in items %}
+        <figure class="work">
+          <img src="{{ g.img }}" alt="{{ g.title }}" draggable="false">
+          <figcaption><b>{{ g.title }}</b><span>{{ g.concept }}</span><em>{{ g.apps }}</em></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+{% for sid, heading, videos in [('motion', 'Motion Graphic', d.MOTION), ('animation', '2D Animation', d.ANIMATION)] %}
+<section id="{{ sid }}" class="reel">
+  <div class="reel-head">
+    <h2 class="neon">{{ heading }}</h2>
+  </div>
+  <div class="clips">
+    {% for v in videos %}
+    <article class="clip-card reveal">
+      <div class="screen" data-src="{{ v.src }}" data-title="{{ v.title }}"></div>
+      <button class="caption" data-title="{{ v.title }}" data-short="{{ v.short }}" data-detail="{{ v.detail }}">
+        <b>{{ v.title }}</b><span>{{ v.short }}</span><em>กดเพื่ออ่านเพิ่ม</em>
+      </button>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+<section id="art" class="art">
+  <h2 class="ink" aria-label="2D Art">
+    <svg viewBox="0 0 600 170" aria-hidden="true"><text x="300" y="128" text-anchor="middle">2D Art</text></svg>
+    <i class="fa-solid fa-pen-nib nib" aria-hidden="true"></i>
+  </h2>
+  <div class="tabs" role="tablist">
+    {% for key, label in d.ART_TABS.items() %}
+    <button role="tab" data-tab="{{ key }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>
+    {% endfor %}
+  </div>
+  <div class="run-border">
+    <div class="strip art-strip" data-speed="30"><div class="track" id="art-track"></div></div>
+  </div>
+</section>
+
+<footer>Thank you for visiting · {{ d.NAME }}</footer>
+</main>
+
+<div class="modal" id="text-modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <button class="close" aria-label="ปิด"><i class="fa-solid fa-xmark"></i></button>
+    <h3></h3><p class="lead"></p><p class="more"></p>
+  </div>
+</div>
+
+<div class="detail" id="detail" hidden role="dialog" aria-modal="true">
+  <div class="detail-art"><img id="d-img" alt=""></div>
+  <div class="detail-info">
+    <h3 id="d-title"></h3>
+    <p id="d-concept" class="lead"></p>
+    <p id="d-detail"></p>
+    <h4>Programs</h4>
+    <ul class="skills" id="d-apps"></ul>
+  </div>
+  <button class="back-btn" id="d-back"><i class="fa-solid fa-arrow-left"></i> BACK</button>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>window.PORTFOLIO = {{ {"arts": d.ARTS, "skills": d.SKILLS} | tojson }};</script>
+<script src="/vendor/qrcode.js"></script>
+<script src="/js/sky.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>

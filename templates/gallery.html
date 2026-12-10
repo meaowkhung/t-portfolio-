@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<h1 class="gallery-title">{{ heading }}</h1>
+{% if works %}
+  <div class="grid">
+    {% for work in works %}
+      <figure>
+        {% if work.is_video %}
+          <video src="{{ work.url }}" controls loop muted playsinline preload="metadata"></video>
+        {% else %}
+          <button class="thumb" data-full="{{ work.url }}" data-title="{{ work.title }}">
+            <img src="{{ work.url }}" alt="{{ work.title }}" loading="lazy">
+          </button>
+        {% endif %}
+        <figcaption>{{ work.title }}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="empty">ยังไม่มีผลงาน — ใส่ไฟล์ไว้ในโฟลเดอร์ <code>static/works/{{ slug }}</code> แล้วรีเฟรชหน้านี้</p>
+{% endif %}
+
+<dialog id="lightbox">
+  <img src="" alt="">
+  <button aria-label="ปิดรูป">&times;</button>
+</dialog>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const box = document.getElementById('lightbox');
+  document.querySelectorAll('.thumb').forEach(btn => btn.addEventListener('click', () => {
+    const img = box.querySelector('img');
+    img.src = btn.dataset.full;
+    img.alt = btn.dataset.title;
+    box.showModal();
+  }));
+  box.addEventListener('click', () => box.close());
+</script>
+{% endblock %}

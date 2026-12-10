@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}About Me{% endblock %}
+{% block content %}
+<section class="about">
+  {% if photo %}
+    <img class="avatar" src="{{ photo }}" alt="รูปของ {{ profile.name }}">
+  {% else %}
+    <div class="avatar placeholder">ใส่รูป<br>static/profile.jpg</div>
+  {% endif %}
+  <p class="eyebrow">About Me</p>
+  <h1>{{ profile.name }}</h1>
+  <p class="role">{{ profile.title }}</p>
+  <p class="bio">{{ profile.about }}</p>
+  <ul class="skills">
+    {% for skill in profile.skills %}<li>{{ skill }}</li>{% endfor %}
+  </ul>
+  <a class="contact" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+</section>
+{% endblock %}

@@ -1,0 +1,96 @@
+"""
+แก้ข้อมูลทั้งเว็บได้ที่ไฟล์นี้ไฟล์เดียว
+path ของรูป/วิดีโอ เริ่มจากโฟลเดอร์ public/  เช่น  public/works/a.jpg  ->  "/works/a.jpg"
+"""
+
+NAME = "VITCHAYA"
+ROLE = "Graphic & Motion Designer"
+
+# ---------- หน้าแรก ----------
+SOCIALS = [
+    {"label": "LINE", "icon": "fa-brands fa-line", "url": "https://line.me/ti/p/~vitchaya.naw23", "tip": "ID: vitchaya.naw23", "copy": "vitchaya.naw23"},
+    {"label": "TikTok", "icon": "fa-brands fa-tiktok", "url": "https://www.tiktok.com/@tharo_qoq?_r=1&_t=ZS-9C7V6AhXqiX", "tip": "@tharo_qoq"},
+    {"label": "Instagram", "icon": "fa-brands fa-instagram", "url": "https://www.instagram.com/tharo0o0?fqnt=NG0yMmlyNzd4aTUz", "tip": "@tharo0o0"},
+    {"label": "Facebook", "icon": "fa-brands fa-facebook-f", "url": "https://www.facebook.com/share/1K81ycrf5e/", "tip": "Facebook"},
+    {"label": "Email", "icon": "fa-solid fa-envelope", "url": "mailto:Vitchaya2018@gmail.com", "tip": "Vitchaya2018@gmail.com"},
+]
+
+# ---------- About me ----------
+ABOUT = [
+    "สวัสดี เราชื่อ Vitchaya ชอบการเล่าเรื่องด้วยภาพ ตั้งแต่เส้นร่างแรกไปจนถึงภาพที่ขยับได้",
+    "ที่เลือกสายงานนี้ เพราะงานออกแบบทำให้ไอเดียในหัวกลายเป็นสิ่งที่คนอื่นเห็นและรู้สึกตามได้ "
+    "และอยากพัฒนาทั้งงานกราฟิก โมชั่น และแอนิเมชัน ให้สื่อสารได้ชัดและสนุกขึ้นเรื่อย ๆ",
+]
+
+# อยากใช้ไอคอนแอปจริง: วางไฟล์ไว้ใน public/icons/ แล้วใส่  "img": "/icons/photoshop.png"
+SKILLS = {
+    "ps": {"name": "Adobe Photoshop", "icon": "fa-solid fa-image", "img": ""},
+    "canva": {"name": "Canva", "icon": "fa-solid fa-shapes", "img": ""},
+    "capcut": {"name": "CapCut", "icon": "fa-solid fa-scissors", "img": ""},
+    "graphic": {"name": "Graphic Design", "icon": "fa-solid fa-bezier-curve", "img": ""},
+    "motion": {"name": "Motion Graphic", "icon": "fa-solid fa-wand-magic-sparkles", "img": ""},
+    "anim": {"name": "2D Animation", "icon": "fa-solid fa-film", "img": ""},
+    "art": {"name": "2D Art", "icon": "fa-solid fa-paintbrush", "img": ""},
+}
+
+# ---------- บัตรห้อยคอ ----------
+PHOTO = "/images/me.jpg"  # วางรูปของคุณชื่อนี้ใน public/images/
+PHOTO_BACKUP = "https://drive.google.com/thumbnail?id=1sEkImJl--DtNmJxdGeEXOUQfNgdnDzeR&sz=w1000"
+QR_URL = ""  # เว้นว่าง = QR พาไปที่เว็บนี้เอง
+
+# ---------- พื้นหลัง ----------
+BG_VIDEO = ""  # มีวิดีโอดาวตกของตัวเอง: ใส่ "/videos/bg.mp4"  (เว้นว่าง = ใช้ดาวตกที่วาดด้วยโค้ด)
+
+
+# ---------- Graphic design ----------
+def _g(img, title, concept, apps):
+    return {"img": img, "title": title, "concept": concept, "apps": apps}
+
+
+GRAPHIC_WIDE = [
+    _g(f"/works/graphic-wide-{i}.svg", f"ผลงานแนวนอน {i}", "เขียนคอนเซปต์ของงานตรงนี้", "Photoshop, Canva")
+    for i in range(1, 7)
+]
+GRAPHIC_TALL = [
+    _g(f"/works/graphic-tall-{i}.svg", f"โปสเตอร์ {i}", "เขียนคอนเซปต์ของงานตรงนี้", "Photoshop")
+    for i in range(1, 7)
+]
+
+
+# ---------- Motion Graphic / 2D Animation ----------
+# src ใส่ได้ 3 แบบ: "/videos/ชื่อ.mp4" , ลิงก์ YouTube , ลิงก์ Google Drive (ตั้งแชร์เป็นทุกคนที่มีลิงก์)
+def _v(title, short, detail, src=""):
+    return {"title": title, "short": short, "detail": detail, "src": src}
+
+
+MOTION = [
+    _v(f"Motion Work {i}", "คอนเซปต์สั้น ๆ ของคลิปนี้", "อธิบายเพิ่มเติม: ที่มาของไอเดีย กลุ่มเป้าหมาย ขั้นตอนการทำ และโปรแกรมที่ใช้")
+    for i in range(1, 4)
+]
+ANIMATION = [
+    _v(f"2D Animation {i}", "คอนเซปต์สั้น ๆ ของแอนิเมชันนี้", "อธิบายเพิ่มเติม: เนื้อเรื่อง ตัวละคร จำนวนเฟรม และโปรแกรมที่ใช้")
+    for i in range(1, 4)
+]
+
+# ---------- 2D Art ----------
+ART_TABS = {
+    "rough": "Rough Sketch",
+    "line": "Line Art",
+    "color": "Coloring",
+    "anime": "Anime",
+    "cg": "Full CG",
+}
+# apps ใช้ key จาก SKILLS ด้านบน
+ARTS = {
+    key: [
+        {
+            "img": f"/works/art-{key}-{i}.svg",
+            "title": f"{label} {i}",
+            "concept": "คอนเซปต์สั้น ๆ ของภาพนี้",
+            "detail": "อธิบายเต็ม ๆ ว่าภาพนี้ได้แรงบันดาลใจจากอะไร เลือกสีและองค์ประกอบแบบไหน และอยากให้คนดูรู้สึกอย่างไร",
+            "apps": ["ps"],
+        }
+        for i in range(1, 5)
+    ]
+    for key, label in ART_TABS.items()
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ profile.name }}{% endblock %} | Portfolio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <button class="menu-btn" id="openMenu" aria-label="เปิดเมนู" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="overlay" id="overlay"></div>
+
+  <nav class="sidebar" id="sidebar">
+    <button class="close-btn" id="closeMenu" aria-label="ปิดเมนู">&times;</button>
+    <a href="{{ url_for('about') }}" class="{{ 'active' if request.path == '/' }}">About Me</a>
+    {% for key, label in categories.items() %}
+      <a href="{{ url_for('gallery', slug=key) }}" class="{{ 'active' if slug == key }}">{{ label }}</a>
+    {% endfor %}
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const openBtn = document.getElementById('openMenu');
+
+    function toggleMenu(open) {
+      sidebar.classList.toggle('open', open);
+      overlay.classList.toggle('show', open);
+      openBtn.setAttribute('aria-expanded', open);
+    }
+
+    openBtn.addEventListener('click', () => toggleMenu(true));
+    document.getElementById('closeMenu').addEventListener('click', () => toggleMenu(false));
+    overlay.addEventListener('click', () => toggleMenu(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
