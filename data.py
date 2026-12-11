@@ -69,7 +69,7 @@ MOTION = [
 ] + [_v(f"Name {i}", "Concept", "Concept:") for i in range(1, 4)]
 
 ANIMATION = [
-    _v("Bring Eye","Concept: ฝึกแอนิเมชันกระพริบตา","ศึกษาการทำแอนิเมชันแบบกระพริบตาแบบเฟรมบายเฟรมสั้นๆ","https://drive.google.com/file/d/1PHDST5AkY-KTNutR6DxEuLvM0jOR0v6R/view?usp=drivesdk"),
+    _v("Bring Eye","Concept: ฝึกแอนิเมชันกระพริบตา","ทดลองศึกษาการทำแอนิเมชันแบบกระพริบตาแบบเฟรมบายเฟรมสั้นๆ เบื้องต้นด้วยตัวเองและจากโซเชียล","https://drive.google.com/file/d/1PHDST5AkY-KTNutR6DxEuLvM0jOR0v6R/view?usp=drivesdk"),
 ] + [_v(f"Name {i}", "Concept", "Concept:") for i in range(1, 4)]
 
 # ---------- 2D Art ----------
