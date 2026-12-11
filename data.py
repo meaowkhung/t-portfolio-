@@ -60,8 +60,7 @@ GRAPHIC_TALL = [
 
 # ---------- Motion Graphic / 2D Animation ----------
 # src ใส่ได้ 3 แบบ: "/videos/ชื่อ.mp4" , ลิงก์ YouTube , ลิงก์ Google Drive (ตั้งแชร์เป็นทุกคนที่มีลิงก์)
-def _v(title, short, detail, src="https://drive.google.com/file/d/1PHDST5AkY-KTNutR6DxEuLvM0jOR0v6R/view?usp=drivesdk
-"):
+def _v(title, short, detail, src=""):
     return {"title": title, "short": short, "detail": detail, "src": src}
 
 
