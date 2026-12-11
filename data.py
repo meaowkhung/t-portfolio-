@@ -3,8 +3,8 @@
 path ของรูป/วิดีโอ เริ่มจากโฟลเดอร์ public/  เช่น  public/works/a.jpg  ->  "/works/a.jpg"
 """
 
-NAME = "VITCHAYA"
-ROLE = "Graphic & Motion Designer"
+NAME = "Vitchaya Nawalertpreecha"
+ROLE = "Graphic Designer"
 
 # ---------- หน้าแรก ----------
 SOCIALS = [
@@ -13,6 +13,7 @@ SOCIALS = [
     {"label": "Instagram", "icon": "fa-brands fa-instagram", "url": "https://www.instagram.com/tharo0o0?fqnt=NG0yMmlyNzd4aTUz", "tip": "@tharo0o0"},
     {"label": "Facebook", "icon": "fa-brands fa-facebook-f", "url": "https://www.facebook.com/share/1K81ycrf5e/", "tip": "Facebook"},
     {"label": "Email", "icon": "fa-solid fa-envelope", "url": "mailto:Vitchaya2018@gmail.com", "tip": "Vitchaya2018@gmail.com"},
+    {"label": "Tel.", "icon": "fa-solid fa-envelope", "url": "tel:0660700586", "tip": "066-070-058-6"},
 ]
 
 # ---------- About me ----------
@@ -59,7 +60,8 @@ GRAPHIC_TALL = [
 
 # ---------- Motion Graphic / 2D Animation ----------
 # src ใส่ได้ 3 แบบ: "/videos/ชื่อ.mp4" , ลิงก์ YouTube , ลิงก์ Google Drive (ตั้งแชร์เป็นทุกคนที่มีลิงก์)
-def _v(title, short, detail, src=""):
+def _v(title, short, detail, src="https://drive.google.com/file/d/1PHDST5AkY-KTNutR6DxEuLvM0jOR0v6R/view?usp=drivesdk
+"):
     return {"title": title, "short": short, "detail": detail, "src": src}
 
 
@@ -68,7 +70,7 @@ MOTION = [
     for i in range(1, 4)
 ]
 ANIMATION = [
-    _v(f"2D Animation {i}", "Consep", "อธิบายเพิ่มเติม: เนื้อเรื่อง ตัวละคร จำนวนเฟรม และโปรแกรมที่ใช้")
+    _v(f"2D Animation {i}", "Consep: กระพริบตา", "อธิบายเพิ่มเติม: เนื้อเรื่อง ตัวละคร จำนวนเฟรม และโปรแกรมที่ใช้")
     for i in range(1, 4)
 ]
 
