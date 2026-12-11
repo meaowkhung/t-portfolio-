@@ -65,17 +65,26 @@ def _v(title, short, detail, src=""):
 
 
 MOTION = [
-    _v(f"Motion Work {i}", "Consep", "อธิบายเพิ่มเติม: ที่มาของไอเดีย กลุ่มเป้าหมาย ขั้นตอนการทำ และโปรแกรมที่ใช้")
-    for i in range(1, 4)
-]
+    _v(
+        "นางฟ้าจำแลง",
+        "Concept: แอนิเมชันสั้นเล่ารักแรกพบวัยเรียนของสายฝนและแทนไท",
+        "เป็นเพลงไทยเพลงแรกที่ดิฉันชอบฟัง และกำลังเป็นเทรนคอนเทนต์ในช่วงนั้น ซึ่งมีเนื้อหาเกี่ยวกับความรู้สึกของคนธรรมดาที่ไปหลงรักผู้หญิงที่สวยสง่า ดูสูงค่าราวกับนางฟ้าลงมาจำแลงกายอยู่ในโลกมนุษย์ ทำให้ดิฉันได้แรงบันดาลใจในการนำมาทำเป็นแอนิเมชันสั้นเล่าเรื่องราวถึงรักแรกพบในช่วงวัยเรียนของสายฝนและแทนไท ในเวอร์ชันสลับเพศ ว่าจะมีความน่ารักและความซึนมากแค่ไหน",
+        "https://drive.google.com/file/d/18iBYzJoGbpGPQGkhY0UNL3D68oyCYGkW/view?usp=drivesdk",
+    ),
+] + [_v(f"Name {i}", "Concept", "Concept:") for i in range(1, 4)]
+
 ANIMATION = [
-    _v(f"2D Animation {i}", "Consep: กระพริบตา", "อธิบายเพิ่มเติม: เนื้อเรื่อง ตัวละคร จำนวนเฟรม และโปรแกรมที่ใช้")
-    for i in range(1, 4)
-]
+    _v(
+        "Bring Eye",
+        "Concept: ฝึกแอนิเมชันกระพริบตา",
+        "ศึกษาการทำแอนิเมชันแบบกระพริบตาแบบเฟรมบายเฟรมสั้นๆ",
+        "https://drive.google.com/file/d/1PHDST5AkY-KTNutR6DxEuLvM0jOR0v6R/view?usp=drivesdk",
+    ),
+] + [_v(f"Name {i}", "Concept", "Concept:") for i in range(1, 4)]
 
 # ---------- 2D Art ----------
 ART_TABS = {
-    "rough": "Rough Sketch",
+    "sketch": "Sketch",
     "line": "Line Art",
     "color": "Coloring",
     "cg": "Full CG",
