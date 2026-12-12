@@ -114,7 +114,7 @@ ARTS["cg"] = [
 
 # ===== CMS =====
 ARTS["cms"] = [
-    _w(drive("https://drive.google.com/file/d/1gFO6395FxH3vmdsH9TvDVqOPITOIYaza/view?usp=drivesdk"), "Chibi OC Canon", "คอนเซปต์", ["ps", "canva"]),
-    _w(drive("https://drive.google.com/file/d/10A0HFJLyOsYazbdzQ1mZYs018XIBhz1k/view?usp=drivesdk"), "ชื่อผลงาน", "คอนเซปต์", ["ps", "canva"]),
+    _w(drive("https://drive.google.com/file/d/1bNQZt7LeGwGouVpndvh3FvIGu2QBcFMP/view?usp=drivesdk"), "Chibi Full OC Canon", "คอนเซปต์", ["ps", "canva"]),
+    _w(drive("https://drive.google.com/file/d/10A0HFJLyOsYazbdzQ1mZYs018XIBhz1k/view?usp=drivesdk"), "Chibi OC Cat and girl", "คอนเซปต์", ["ps", "canva"]),
     _w(drive("https://drive.google.com/file/d/1AbCdEfG/view?usp=sharing"), "ชื่อผลงาน", "คอนเซปต์", ["ps", "canva"]),
     ]
