@@ -43,9 +43,8 @@ if (photo.complete && !photo.naturalWidth) photoFail();
   const REST = 150;
   let x = 0, y = -720, vx = 0, vy = 0, ry = 0, vr = 0, target = 0;
   let drag = null, started = false, last = 0;
-  new IntersectionObserver((es, o) => {
-    if (es[0].isIntersecting) { started = true; stage.classList.add('dropped'); vx = calm ? 0 : 260; if (calm) y = 0; o.disconnect(); }
-  }, { threshold: .25 }).observe(stage);
+  let inView = false;
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; }, { threshold: .25 }).observe(stage);
 
   badge.addEventListener('pointerdown', e => {
     badge.setPointerCapture(e.pointerId);
@@ -56,7 +55,7 @@ if (photo.complete && !photo.naturalWidth) photoFail();
     if (!drag) return;
     const dx = e.clientX - drag.lx, dt = Math.max(e.timeStamp - drag.t, 8) / 1000;
     const nx = Math.max(-170, Math.min(170, drag.x + (e.clientX - drag.px) * .6));
-    const ny = Math.max(-90, Math.min(110, drag.y + e.clientY - drag.py));
+    const ny = Math.max(-90, Math.min(60, drag.y + e.clientY - drag.py));
     vx = (nx - x) / dt; vy = (ny - y) / dt; x = nx; y = ny;
     ry += dx * 1.1; vr = dx * 1.1 / dt;
     drag.moved += Math.abs(dx); drag.lx = e.clientX; drag.t = e.timeStamp;
@@ -76,6 +75,7 @@ if (photo.complete && !photo.naturalWidth) photoFail();
 
   function frame(t) {
     const dt = Math.min((t - last) / 1000, .033); last = t;
+    if (!started && inView && window.__introDone) { started = true; stage.classList.add('dropped'); vx = calm ? 0 : 260; if (calm) y = 0; }
     if (started && !drag) {
       vx += (-38 * x - 2.1 * vx) * dt; vy += (-110 * y - 9 * vy) * dt;
       x += vx * dt; y += vy * dt;
@@ -158,7 +158,6 @@ function marquee(strip, itemSel) {
   build(); requestAnimationFrame(frame);
   return { reset() { zoomed = null; pos = 0; vel = 0; $$('[data-clone]', track).forEach(n => n.remove()); originals = [...track.children]; build(); } };
 }
-$$('.graphic .strip').forEach(s => marquee(s, '.work'));
 
 $$('.glow-follow, .run-border').forEach(el => {
   const move = e => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', e.clientX - r.left + 'px'); el.style.setProperty('--my', e.clientY - r.top + 'px'); };
@@ -234,12 +233,13 @@ $$('.caption').forEach(b => {
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(n => b.addEventListener(n, () => b.classList.remove('zoom')));
 });
 function closeAll() {
-  if (modal.hidden && $('#detail').hidden) return;
-  modal.hidden = true; $('#detail').hidden = true; document.body.style.overflow = ''; opener?.focus({ preventScroll: true });
+  if (modal.hidden && $('#detail').hidden && $('#folder-view').hidden) return;
+  modal.hidden = true; $('#detail').hidden = true; $('#folder-view').hidden = true; document.body.style.overflow = ''; opener?.focus({ preventScroll: true });
 }
 $('.close', modal).addEventListener('click', closeAll);
 modal.addEventListener('click', e => { if (e.target === modal) closeAll(); });
 $('#d-back').addEventListener('click', closeAll);
+$('#fv-back').addEventListener('click', closeAll);
 addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 
 /* ---------- 2D Art: แท็บ + หน้ารายละเอียด ---------- */
@@ -288,3 +288,26 @@ new IntersectionObserver(es => {
   if (e.intersectionRatio > .5) ink.classList.add('draw');
   else if (!e.isIntersecting) ink.classList.remove('draw');
 }, { threshold: [0, .55] }).observe(ink);
+
+/* ---------- Graphic: โฟลเดอร์ -> ผลงาน ---------- */
+const { folders } = window.PORTFOLIO;
+function skillLi(k) {
+  const s = skills[k] || { name: k, icon: 'fa-solid fa-star' };
+  return make('li', {}, s.img ? make('img', { src: s.img, alt: '' }) : make('i', { className: s.icon }), make('span', { textContent: s.name }));
+}
+function openFolder(i) {
+  const f = folders[i], grid = $('#fv-grid');
+  $('#fv-title').textContent = f.name;
+  grid.replaceChildren(...(f.works.length ? f.works.map(w => make('figure', { className: 'gw' },
+    make('div', { className: 'pic' }, make('img', { src: w.img, alt: w.title, loading: 'lazy' })),
+    make('b', { textContent: w.title }),
+    make('p', { className: 'gc', textContent: w.concept }),
+    make('h5', { textContent: 'Program' }),
+    make('ul', { className: 'skills small' }, ...w.apps.map(skillLi))
+  )) : [make('p', { className: 'gc', textContent: 'Coming soon' })]));
+  const v = $('#folder-view'); v.hidden = false; v.scrollTop = 0;
+  document.body.style.overflow = 'hidden'; $('#fv-back').focus();
+}
+$$('.folder').forEach(b => {
+  b.addEventListener('click', () => { opener = b; openFolder(+b.dataset.i); });
+});
