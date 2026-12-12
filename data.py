@@ -1,6 +1,12 @@
 """
 แก้ข้อมูลทั้งเว็บได้ที่ไฟล์นี้ไฟล์เดียว
 path ของรูป/วิดีโอ เริ่มจากโฟลเดอร์ public/  เช่น  public/works/a.jpg  ->  "/works/a.jpg"
+import re
+def drive(url):
+    """แปลงลิงก์รูปใน Google Drive ให้เว็บแสดงเป็นรูปได้"""
+    m = re.search(r"/d/([\w-]+)|[?&]id=([\w-]+)", url)
+    fid = m.group(1) or m.group(2)
+    return f"https://drive.google.com/thumbnail?id={fid}&sz=w1600"
 """
 
 NAME = "Vitchaya Nawalertpreecha"
@@ -108,9 +114,7 @@ ARTS["cg"] = [
 
 # ===== CMS =====
 ARTS["cms"] = [
-    {"img": "https://drive.google.com/file/d/1gFO6395FxH3vmdsH9TvDVqOPITOIYaza/view?usp=drivesdk", "title": "CMS Cibi OC canon", "apps": ["ps"]},
-    {"img": "https://drive.google.com/file/d/10A0HFJLyOsYazbdzQ1mZYs018XIBhz1k/view?usp=drivesdk", "title": "CMS Chibi OC Cat and Little girl", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
-    {"img": "/works/art-anime-2.svg", "title": "CMS 3", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
-    {"img": "/works/art-anime-2.svg", "title": "CMS 4", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
-    {"img": "/works/art-anime-2.svg", "title": "CMS 5", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
-]
+    _w(drive("https://drive.google.com/file/d/1gFO6395FxH3vmdsH9TvDVqOPITOIYaza/view?usp=drivesdk"), "Chibi OC Canon", "คอนเซปต์", ["ps", "canva"]),
+    _w(drive("https://drive.google.com/file/d/10A0HFJLyOsYazbdzQ1mZYs018XIBhz1k/view?usp=drivesdk"), "ชื่อผลงาน", "คอนเซปต์", ["ps", "canva"]),
+    _w(drive("https://drive.google.com/file/d/1AbCdEfG/view?usp=sharing"), "ชื่อผลงาน", "คอนเซปต์", ["ps", "canva"]),
+    ]
