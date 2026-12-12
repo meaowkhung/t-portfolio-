@@ -75,10 +75,10 @@ GRAPHIC_FOLDERS = [
         _w("/works/graphic-tall-2.svg", "โปสเตอร์ 2", "เขียนคอนเซปต์ของงานตรงนี้", ["canva"]),
     ]},
     {"name": "My Shop", "works": [
-        _w("/works/graphic-wide-5.svg", "ผลงาน 1", "เขียนคอนเซปต์ของงานตรงนี้", ["canva"]),
+        _w("https://drive.google.com/file/d/108ytAVNsC7iOqjhtnu9x5GCXczL7t5gA/view?usp=drivesdk", "ผลงาน 1", "เขียนคอนเซปต์ของงานตรงนี้", ["canva"]),
     ]},
     {"name": "Logo", "works": [
-        _w("/works/graphic-tall-4.svg", "โลโก้ 1", "เขียนคอนเซปต์ของงานตรงนี้", ["ai"]),
+        _w("https://drive.google.com/file/d/13W_uay7vyBqyz3ovWqYAVXPP-zSaLNnP/view?usp=drivesdk", "Thantai and Tankun", "เป็นงานในชั้นเรียนที่อาจารย์มอบโจทย์ให้ออกแบบโลโก้แก้วน้ำด้วยตัวเองดิฉันจึงใช้เทคนิควาด 2D Art ผสมกับการตกแต่งกราฟฟิกแบบเรียบง่ายเพราะไม่ชอบอะไรที่ดูเยอะเกินไป และยังใช้ได้จริงในทุกสถานะการณ์", ["Ibispiant X, Adobe Photoshop"]),
     ]},
 ]
 
