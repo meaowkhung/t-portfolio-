@@ -75,10 +75,10 @@ GRAPHIC_FOLDERS = [
         _w("/works/graphic-tall-2.svg", "โปสเตอร์ 2", "เขียนคอนเซปต์ของงานตรงนี้", ["canva"]),
     ]},
     {"name": "My Shop", "works": [
-        _w("https://drive.google.com/file/d/108ytAVNsC7iOqjhtnu9x5GCXczL7t5gA/view?usp=drivesdk", "ผลงาน 1", "เขียนคอนเซปต์ของงานตรงนี้", ["canva"]),
+        _w(drive("https://drive.google.com/file/d/108ytAVNsC7iOqjhtnu9x5GCXczL7t5gA/view?usp=drivesdk", "My Poster promote", "เขียนคอนเซปต์ของงานตรงนี้", ["canva","Ibispaint X"]),
     ]},
     {"name": "Logo", "works": [
-        _w("https://drive.google.com/file/d/13W_uay7vyBqyz3ovWqYAVXPP-zSaLNnP/view?usp=drivesdk", "Thantai and Tankun", "เป็นงานในชั้นเรียนที่อาจารย์มอบโจทย์ให้ออกแบบโลโก้แก้วน้ำด้วยตัวเองดิฉันจึงใช้เทคนิควาด 2D Art ผสมกับการตกแต่งกราฟฟิกแบบเรียบง่ายเพราะไม่ชอบอะไรที่ดูเยอะเกินไป และยังใช้ได้จริงในทุกสถานะการณ์", ["Ibispiant X, Adobe Photoshop"]),
+        _w(drive("https://drive.google.com/file/d/13W_uay7vyBqyz3ovWqYAVXPP-zSaLNnP/view?usp=drivesdk", "Thantai and Tankun", "เป็นงานในชั้นเรียนที่อาจารย์มอบโจทย์ให้ออกแบบโลโก้แก้วน้ำด้วยตัวเองดิฉันจึงใช้เทคนิควาด 2D Art ผสมกับการตกแต่งกราฟฟิกแบบเรียบง่ายเพราะไม่ชอบอะไรที่ดูเยอะเกินไป และยังใช้ได้จริงในทุกสถานะการณ์", ["Ibispaint X", "Adobe Photoshop"]),
     ]},
 ]
 
@@ -90,21 +90,11 @@ def _v(title, short, detail, src=""):
 
 
 MOTION = [
-    _v(
-        "นางฟ้าจำแลง",
-        "Concept: แอนิเมชันสั้นเล่ารักแรกพบวัยเรียนของสายฝนและแทนไท",
-        "เป็นเพลงไทยเพลงแรกที่ดิฉันชอบฟัง และกำลังเป็นเทรนคอนเทนต์ในช่วงนั้น ซึ่งมีเนื้อหาเกี่ยวกับความรู้สึกของคนธรรมดาที่ไปหลงรักผู้หญิงที่สวยสง่า ดูสูงค่าราวกับนางฟ้าลงมาจำแลงกายอยู่ในโลกมนุษย์ ทำให้ดิฉันได้แรงบันดาลใจในการนำมาทำเป็นแอนิเมชันสั้นเล่าเรื่องราวถึงรักแรกพบในช่วงวัยเรียนของสายฝนและแทนไท ในเวอร์ชันสลับเพศ ว่าจะมีความน่ารักและความซึนมากแค่ไหน",
-        "https://drive.google.com/file/d/18iBYzJoGbpGPQGkhY0UNL3D68oyCYGkW/view?usp=drivesdk",
-    ),
+    _v("นางฟ้าจำแลง", "Concept: แอนิเมชันสั้นเล่ารักแรกพบวัยเรียนของสายฝนและแทนไท", "เป็นเพลงไทยเพลงแรกที่ดิฉันชอบฟัง และกำลังเป็นเทรนคอนเทนต์ในช่วงนั้น ซึ่งมีเนื้อหาเกี่ยวกับความรู้สึกของคนธรรมดาที่ไปหลงรักผู้หญิงที่สวยสง่า ดูสูงค่าราวกับนางฟ้าลงมาจำแลงกายอยู่ในโลกมนุษย์ ทำให้ดิฉันได้แรงบันดาลใจในการนำมาทำเป็นแอนิเมชันสั้นเล่าเรื่องราวถึงรักแรกพบในช่วงวัยเรียนของสายฝนและแทนไท ในเวอร์ชันสลับเพศ ว่าจะมีความน่ารักและความซึนมากแค่ไหน", "https://drive.google.com/file/d/18iBYzJoGbpGPQGkhY0UNL3D68oyCYGkW/view?usp=drivesdk",["Alight Motion", "Capcut","Ibispaint X"]),
 ] + [_v(f"Name {i}", "Concept", "Concept:") for i in range(1, 4)]
 
 ANIMATION = [
-    _v(
-        "Bring Eye",
-        "Concept: ฝึกแอนิเมชันกระพริบตา",
-        "ทดลองศึกษาการทำแอนิเมชันแบบกระพริบตาแบบเฟรมบายเฟรมสั้นๆ เบื้องต้นด้วยตัวเองและจากโซเชียล",
-        "https://drive.google.com/file/d/1PHDST5AkY-KTNutR6DxEuLvM0jOR0v6R/view?usp=drivesdk",
-    ),
+    _v("Bring Eye", "Concept: ฝึกแอนิเมชันกระพริบตา", "ทดลองศึกษาการทำแอนิเมชันแบบกระพริบตาแบบเฟรมบายเฟรมสั้นๆ เบื้องต้นด้วยตัวเองและจากโซเชียล", "https://drive.google.com/file/d/1PHDST5AkY-KTNutR6DxEuLvM0jOR0v6R/view?usp=drivesdk"),
 ] + [_v(f"Name {i}", "Concept", "Concept:") for i in range(1, 4)]
 
 # ---------- 2D Art ----------
