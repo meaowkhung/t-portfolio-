@@ -75,16 +75,18 @@ GRAPHIC_FOLDERS = [
         _w("/works/graphic-tall-2.svg", "โปสเตอร์ 2", "เขียนคอนเซปต์ของงานตรงนี้", ["canva"]),
     ]},
     {"name": "My Shop", "works": [
-       _w(drive("https://drive.google.com/file/d/108ytAVNsC7iOqjhtnu9x5GCXczL7t5gA/view?usp=drivesdk"), "My Poster promote", "เขียนคอนเซปต์ของงานตรงนี้", ["canva", "Ibispaint X"]),
+        _w(drive("https://drive.google.com/file/d/108ytAVNsC7iOqjhtnu9x5GCXczL7t5gA/view?usp=drivesdk"), "My Poster promote", "เขียนคอนเซปต์ของงานตรงนี้", ["canva","Ibispaint X"]),
+    ]},
     {"name": "Logo", "works": [
-        _w(drive("https://drive.google.com/file/d/13W_uay7vyBq​yz3ovWqYAVXPP-zSaLNnP/view?usp=drivesdk"), "Thantai and Tankun", "เป็นงานในชั้นเรียนที่อาจารย์มอบโจทย์ให้ออกแบบโลโก้แก้วน้ำด้วยตัวเองดิฉันจึงใช้เทคนิควาด 2D Art ผสมกับการตกแต่งกราฟฟิกแบบเรียบง่ายเพราะไม่ชอบอะไรที่ดูเยอะเกินไป และยังใช้ได้จริงในทุกสถานะการณ์", ["Ibispaint X", "Adobe Photoshop"]),
+        _w(drive("https://drive.google.com/file/d/13W_uay7vyBqyz3ovWqYAVXPP-zSaLNnP/view?usp=drivesdk"), "Thantai and Tankun", "เป็นงานในชั้นเรียนที่อาจารย์มอบโจทย์ให้ออกแบบโลโก้แก้วน้ำด้วยตัวเองดิฉันจึงใช้เทคนิควาด 2D Art ผสมกับการตกแต่งกราฟฟิกแบบเรียบง่ายเพราะไม่ชอบอะไรที่ดูเยอะเกินไป และยังใช้ได้จริงในทุกสถานะการณ์", ["Ibispaint X", "Adobe Photoshop"]),
+    ]},
 ]
 
 
 # ---------- Motion Graphic / 2D Animation ----------
 # src ใส่ได้ 3 แบบ: "/videos/ชื่อ.mp4" , ลิงก์ YouTube , ลิงก์ Google Drive (ตั้งแชร์เป็นทุกคนที่มีลิงก์)
-def _v(title, short, detail, src=""):
-    return {"title": title, "short": short, "detail": detail, "src": src}
+def _v(title, short, detail, src="", apps=None):
+    return {"title": title, "short": short, "detail": detail, "src": src, "apps": apps or []}
 
 
 MOTION = [
