@@ -176,3 +176,64 @@ background:radial-gradient(circle at 80% 20%,#2a0b3d,#030106 65%);animation:fade
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}.down,.empty,.run-border::before,.run-border::after{animation:none}
 }
+
+/* ===== loader / intro ===== */
+html.intro-lock{overflow:hidden}
+html.intro-lock main,html.intro-lock .nav{visibility:hidden}
+#loader{position:fixed;inset:0;z-index:100;background:#02010a;transition:opacity .6s;animation:failsafe 0s 25s forwards}
+#loader.out{opacity:0;pointer-events:none}
+@keyframes failsafe{to{visibility:hidden}}
+#loader canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.pct{position:absolute;left:0;right:0;top:41%;text-align:center;pointer-events:none;transition:opacity .4s;
+font:900 clamp(48px,10vw,104px)/1 Orbitron,var(--head);letter-spacing:.04em;text-shadow:0 0 22px #ff2ea6,0 0 50px #4356ff}
+.pct.gone{opacity:0}
+#skip{position:absolute;right:18px;bottom:18px;font:500 12px var(--head);letter-spacing:.22em;opacity:.55;border:1px solid #ffffff44;border-radius:20px;padding:5px 14px}
+#skip:hover{opacity:1}
+#intro{position:fixed;inset:0;z-index:90;display:grid;place-content:center;text-align:center;pointer-events:none}
+.intro-t{display:flex;flex-direction:column;gap:.08em;font:900 clamp(34px,8.6vw,128px)/1.1 Orbitron,var(--head);letter-spacing:.06em}
+.intro-t .line{display:block;white-space:nowrap}
+.intro-t .white{color:#fff;text-shadow:0 0 16px #ffffff55}
+.intro-t .pink{color:#ff6ac6;text-shadow:0 0 6px #fff,0 0 18px #ff2ea6,0 0 44px #ff2ea6,0 0 96px #ff2ea6}
+.ch{display:inline-block;will-change:transform}
+.ch.float{animation:bob 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes bob{50%{translate:0 -9px}}
+
+/* ===== เคอร์เซอร์ดาว + เอฟเฟกต์คลิก ===== */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:200;pointer-events:none}
+#cursor-star{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:210;pointer-events:none;opacity:0;transition:opacity .25s;will-change:transform}
+#cursor-star.on{opacity:1}
+#cursor-star::before{content:"";position:absolute;inset:-24px;border-radius:50%;background:radial-gradient(circle,#5cc8ffaa 0,#2f8bff55 38%,transparent 70%);animation:aura 1.6s ease-in-out infinite}
+#cursor-star svg{position:relative;width:100%;height:100%;filter:drop-shadow(0 0 4px #7fd4ff) drop-shadow(0 0 10px #2f8bff)}
+@keyframes aura{50%{scale:1.25;opacity:.7}}
+
+/* ===== Graphic: โฟลเดอร์ ===== */
+.folders{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(22px,3.4vw,46px);max-width:1200px;margin:10px auto 0}
+.folder{position:relative;display:block;width:clamp(150px,17vw,200px);aspect-ratio:1.28;perspective:700px;transition:transform .3s,filter .3s}
+.f-back{position:absolute;inset:16% 0 0 0;border-radius:6px 16px 16px 16px;background:linear-gradient(135deg,var(--pink),var(--blue));box-shadow:0 0 24px #ff2ea688}
+.f-back::before{content:"";position:absolute;left:0;top:-14%;width:42%;height:18%;border-radius:10px 10px 0 0;background:var(--pink)}
+.f-paper{position:absolute;left:8%;right:8%;top:26%;bottom:14%;border-radius:6px;background:#fff;opacity:.92;transition:transform .3s}
+.f-front{position:absolute;inset:32% 0 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;text-align:center;
+border-radius:6px 16px 16px 16px;border:1.5px solid #ff7fc8;background:linear-gradient(160deg,#2a1146f2,#10163df2);transform-origin:bottom;transition:transform .3s}
+.f-front b{font:700 clamp(13px,1.35vw,17px)/1.2 var(--head)}.f-front small{font-size:11px;color:var(--muted)}
+.folder:hover,.folder:focus-visible,.folder:active{transform:scale(1.09);filter:drop-shadow(0 0 16px #ff2ea6)}
+.folder:hover .f-front,.folder:focus-visible .f-front,.folder:active .f-front{transform:rotateX(-24deg)}
+.folder:hover .f-paper,.folder:focus-visible .f-paper,.folder:active .f-paper{transform:translateY(-14%)}
+.folder-view{position:fixed;inset:0;z-index:30;overflow-y:auto;padding:72px clamp(18px,5vw,64px) 110px;background:radial-gradient(circle at 80% 10%,#2a0b3d,#030106 65%);animation:fade .35s}
+.folder-view h3{font-size:clamp(34px,5vw,64px);line-height:1.2;margin-bottom:26px;text-shadow:0 0 24px #ff2ea688}
+.fv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:34px}
+.gw .pic{border-radius:14px;overflow:hidden;border:1px solid #ffffff2b;background:#120c1d}
+.gw img{display:block;width:100%}
+.gw b{display:block;margin-top:12px;font:700 18px var(--head)}
+.gw .gc{font-size:13px;color:var(--muted);line-height:1.55}
+.gw h5{margin:12px 0 8px;font:700 11px var(--head);letter-spacing:.22em;color:#ff8fd0;text-transform:uppercase}
+.skills.small li{font-size:12px;padding:5px 10px}.skills.small i{font-size:14px}
+.folder-view .back-btn{position:fixed;left:clamp(16px,5vw,64px);bottom:22px;z-index:2;background:#0b0612;font:700 17px var(--head);padding:10px 28px;border:2px solid #fff;border-radius:12px}
+.folder-view .back-btn:hover{background:var(--pink);border-color:var(--pink)}
+
+/* ===== ช่องทางติดต่อใต้บัตร ===== */
+.badge-stage{height:790px}
+.contact{position:absolute;left:0;right:0;top:660px}
+.contact .socials{margin-top:0;gap:14px}
+.contact .socials a{width:54px;height:54px;font-size:23px}
+.contact .socials span{top:62px}
+@media (hover:none){#cursor-star::before{animation:none}}
