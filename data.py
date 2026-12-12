@@ -13,9 +13,8 @@ SOCIALS = [
     {"label": "Instagram", "icon": "fa-brands fa-instagram", "url": "https://www.instagram.com/tharo0o0?fqnt=NG0yMmlyNzd4aTUz", "tip": "@tharo0o0"},
     {"label": "Facebook", "icon": "fa-brands fa-facebook-f", "url": "https://www.facebook.com/share/1K81ycrf5e/", "tip": "Facebook"},
     {"label": "Email", "icon": "fa-solid fa-envelope", "url": "mailto:Vitchaya2018@gmail.com", "tip": "Vitchaya2018@gmail.com"},
-    {"label": "Tel.", "icon": "fa-solid fa-envelope", "url": "tel:0660700586", "tip": "066-070-058-6"},
+   {"label": "Tel.", "icon": "fa-solid fa-phone", "url": "tel:0660700586", "tip": "066-070-0586"},
 ]
-
 # ---------- About me ----------
 ABOUT = [
     "สวัสดีค่ะ ดิฉันเป็นนักศึกษาที่กำลังมองหาโอกาศในการฝึกและสะสมประสบการณ์ในการทำงานด้านกราฟฟิก การทำโมชันกราฟิก หรืองานเกี่ยวกับ 2DArt และ 2D Animetion และอื่นๆ ที่เกี่ยวข้อง",
@@ -80,7 +79,10 @@ ART_TABS = {
     "cg": "Full CG",
     "cms": "CMS",
 }
-# ===== Rough Sketch (ร่าง) =====
+
+ARTS = {}
+
+# ===== Sketch (ร่าง) =====
 ARTS["sketch"] = [
     {"img": "/works/art-rough-1.svg", "title": "ภาพร่าง 1", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
     {"img": "/works/art-rough-2.svg", "title": "ภาพร่าง 2", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
@@ -92,25 +94,23 @@ ARTS["line"] = [
     {"img": "/works/art-line-2.svg", "title": "ลายเส้น 2", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
 ]
 
-# ===== Cg (ลงสี) =====
-ARTS["cg"] = [
+# ===== Coloring (ลงสี) =====
+ARTS["color"] = [
     {"img": "/works/art-color-1.svg", "title": "ลงสี 1", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
     {"img": "/works/art-color-2.svg", "title": "ลงสี 2", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
-]
-
-# ===== cms =====
-ARTS["cms"] = [
-    {"img": "/works/art-anime-1.svg", "title": "CMS", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
-    {"img": "/works/art-anime-2.svg", "title": "CMS", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
 ]
 
 # ===== Full CG (ฟูลซีจี) =====
 ARTS["cg"] = [
     {"img": "/works/art-cg-1.svg", "title": "ฟูลซีจี 1", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
     {"img": "/works/art-cg-2.svg", "title": "ฟูลซีจี 2", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
-],
-        }
-        for i in range(1, 5)
-    ]
-    for key, label in ART_TABS.items()
-}
+]
+
+# ===== CMS =====
+ARTS["cms"] = [
+    {"img": "/works/art-anime-1.svg", "title": "CMS 1", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
+    {"img": "/works/art-anime-2.svg", "title": "CMS 2", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
+    {"img": "/works/art-anime-2.svg", "title": "CMS 3", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
+    {"img": "/works/art-anime-2.svg", "title": "CMS 4", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
+    {"img": "/works/art-anime-2.svg", "title": "CMS 5", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
+]
