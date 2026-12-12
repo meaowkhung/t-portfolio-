@@ -5,33 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ d.NAME }} | Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans+Thai:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800;900&family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans+Thai:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/vendor/css/all.min.css">
 <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+<div id="loader" role="progressbar" aria-label="Loading">
+  <canvas id="loader-canvas"></canvas>
+  <div class="pct"><span id="pct">0</span>%</div>
+  <button id="skip" type="button">SKIP</button>
+</div>
+<div id="intro" hidden aria-hidden="true"><h1 class="intro-t"><span class="line white">WELCOME TO</span><span class="line pink">PORTFOLIO</span></h1></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="cursor-star" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3.5l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L20 28.7l-9.9 5.3 2-11.1L4 15.2l11.1-1.5z" fill="#ffd93b" stroke="#ffb400" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15.5" cy="19" r="1.7" fill="#5a3300"/><circle cx="24.5" cy="19" r="1.7" fill="#5a3300"/><path d="M17 23.2q3 3 6 0" fill="none" stroke="#5a3300" stroke-width="1.6" stroke-linecap="round"/><circle cx="12.8" cy="22.3" r="2" fill="#ff8fb0" opacity=".7"/><circle cx="27.2" cy="22.3" r="2" fill="#ff8fb0" opacity=".7"/></svg></div>
 {% if d.BG_VIDEO %}<video id="bg-video" src="{{ d.BG_VIDEO }}" autoplay muted loop playsinline></video>
 {% else %}<canvas id="sky" aria-hidden="true"></canvas>{% endif %}
 <canvas id="sparks" aria-hidden="true"></canvas>
 
 <nav class="nav">
-  <a href="#home">Home</a><a href="#about">About</a><a href="#graphic">Graphic</a>
+  <a href="#{{ 'home' if d.SHOW_HELLO else 'about' }}">Home</a><a href="#about">About</a><a href="#graphic">Graphic</a>
   <a href="#motion">Motion</a><a href="#animation">Animation</a><a href="#art">2D Art</a>
 </nav>
 
 <main>
+{% if d.SHOW_HELLO %}
 <section id="home" class="hero">
   <h1>HELLO!</h1>
   <p class="sub">Welcome to My Portfolio</p>
-  <ul class="socials">
-    {% for s in d.SOCIALS %}
-    <li><a href="{{ s.url }}" {% if not s.url.startswith('mailto:') %}target="_blank" rel="noopener"{% endif %}
-           aria-label="{{ s.label }}" {% if s.copy %}data-copy="{{ s.copy }}"{% endif %}>
-      <i class="{{ s.icon }}"></i><span>{{ s.tip }}</span></a></li>
-    {% endfor %}
-  </ul>
   <a class="down" href="#about" aria-label="เลื่อนลง"><i class="fa-solid fa-chevron-down"></i></a>
 </section>
+{% endif %}
 
 <section id="about" class="about">
   <div class="about-box reveal">
@@ -39,7 +42,7 @@
     {% for p in d.ABOUT %}<p>{{ p }}</p>{% endfor %}
     <h3>Skills &amp; Programs</h3>
     <ul class="skills">
-      {% for s in d.SKILLS.values() %}
+      {% for s in d.SKILLS.values() if s.get("show", True) %}
       <li>{% if s.img %}<img src="{{ s.img }}" alt="">{% else %}<i class="{{ s.icon }}"></i>{% endif %}<span>{{ s.name }}</span></li>
       {% endfor %}
     </ul>
@@ -70,26 +73,27 @@
         </div>
       </div>
     </div>
+    <div class="contact"><ul class="socials">
+    {% for s in d.SOCIALS %}
+    <li><a href="{{ s.url }}" {% if not s.url.startswith('mailto:') %}target="_blank" rel="noopener"{% endif %}
+           aria-label="{{ s.label }}" {% if s.copy %}data-copy="{{ s.copy }}"{% endif %}>
+      <i class="{{ s.icon }}"></i><span>{{ s.tip }}</span></a></li>
+    {% endfor %}
+  </ul></div>
     <p class="hint">ลากหรือปัดเพื่อหมุนบัตร</p>
   </div>
 </section>
 
 <section id="graphic" class="graphic">
   <h2 class="title reveal">Graphic Design</h2>
-  {% for cls, items in [('wide', d.GRAPHIC_WIDE), ('tall', d.GRAPHIC_TALL)] %}
-  <div class="frame glow-follow">
-    <div class="strip {{ cls }}" data-speed="{{ 28 if cls == 'wide' else -22 }}">
-      <div class="track">
-        {% for g in items %}
-        <figure class="work">
-          <img src="{{ g.img }}" alt="{{ g.title }}" draggable="false">
-          <figcaption><b>{{ g.title }}</b><span>{{ g.concept }}</span><em>{{ g.apps }}</em></figcaption>
-        </figure>
-        {% endfor %}
-      </div>
-    </div>
+  <div class="folders">
+    {% for f in d.GRAPHIC_FOLDERS %}
+    <button class="folder reveal" type="button" data-i="{{ loop.index0 }}" aria-label="{{ f.name }}">
+      <span class="f-back"></span><span class="f-paper"></span>
+      <span class="f-front"><b>{{ f.name }}</b><small>{{ f.works|length }} works</small></span>
+    </button>
+    {% endfor %}
   </div>
-  {% endfor %}
 </section>
 
 {% for sid, heading, videos in [('motion', 'Motion Graphic', d.MOTION), ('animation', '2D Animation', d.ANIMATION)] %}
@@ -147,11 +151,19 @@
   <button class="back-btn" id="d-back"><i class="fa-solid fa-arrow-left"></i> BACK</button>
 </div>
 
+<div class="folder-view" id="folder-view" hidden role="dialog" aria-modal="true">
+  <h3 id="fv-title"></h3>
+  <div class="fv-grid" id="fv-grid"></div>
+  <button class="back-btn" id="fv-back" type="button"><i class="fa-solid fa-arrow-left"></i> BACK</button>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
 
-<script>window.PORTFOLIO = {{ {"arts": d.ARTS, "skills": d.SKILLS} | tojson }};</script>
+<script>window.PORTFOLIO = {{ {"arts": d.ARTS, "skills": d.SKILLS, "folders": d.GRAPHIC_FOLDERS} | tojson }};</script>
 <script src="/vendor/qrcode.js"></script>
 <script src="/js/sky.js"></script>
+<script src="/js/intro.js"></script>
+<script src="/js/fx.js"></script>
 <script src="/js/main.js"></script>
 </body>
 </html>
