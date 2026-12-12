@@ -80,15 +80,35 @@ ART_TABS = {
     "cg": "Full CG",
     "cms": "CMS",
 }
-# apps ใช้ key จาก SKILLS ด้านบน
-ARTS = {
-    key: [
-        {
-            "img": f"/works/art-{key}-{i}.svg",
-            "title": f"{label} {i}",
-            "concept": "คอนเซปต์สั้น ๆ ของภาพนี้",
-            "detail": "อธิบายเต็ม ๆ ว่าภาพนี้ได้แรงบันดาลใจจากอะไร เลือกสีและองค์ประกอบแบบไหน และอยากให้คนดูรู้สึกอย่างไร",
-            "apps": ["ps"],
+# ===== Rough Sketch (ร่าง) =====
+ARTS["sketch"] = [
+    {"img": "/works/art-rough-1.svg", "title": "ภาพร่าง 1", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
+    {"img": "/works/art-rough-2.svg", "title": "ภาพร่าง 2", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
+]
+
+# ===== Line Art (เส้นเปล่า) =====
+ARTS["line"] = [
+    {"img": "/works/art-line-1.svg", "title": "ลายเส้น 1", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
+    {"img": "/works/art-line-2.svg", "title": "ลายเส้น 2", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
+]
+
+# ===== Cg (ลงสี) =====
+ARTS["cg"] = [
+    {"img": "/works/art-color-1.svg", "title": "ลงสี 1", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
+    {"img": "/works/art-color-2.svg", "title": "ลงสี 2", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
+]
+
+# ===== cms =====
+ARTS["cms"] = [
+    {"img": "/works/art-anime-1.svg", "title": "CMS", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
+    {"img": "/works/art-anime-2.svg", "title": "CMS", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
+]
+
+# ===== Full CG (ฟูลซีจี) =====
+ARTS["cg"] = [
+    {"img": "/works/art-cg-1.svg", "title": "ฟูลซีจี 1", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
+    {"img": "/works/art-cg-2.svg", "title": "ฟูลซีจี 2", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
+],
         }
         for i in range(1, 5)
     ]
