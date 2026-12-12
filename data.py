@@ -108,8 +108,8 @@ ARTS["cg"] = [
 
 # ===== CMS =====
 ARTS["cms"] = [
-    {"img": "/works/art-anime-1.svg", "title": "CMS 1", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
-    {"img": "/works/art-anime-2.svg", "title": "CMS 2", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
+    {"img": "https://drive.google.com/file/d/1gFO6395FxH3vmdsH9TvDVqOPITOIYaza/view?usp=drivesdk", "title": "CMS Cibi OC canon", "apps": ["ps"]},
+    {"img": "https://drive.google.com/file/d/10A0HFJLyOsYazbdzQ1mZYs018XIBhz1k/view?usp=drivesdk", "title": "CMS Chibi OC Cat and Little girl", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
     {"img": "/works/art-anime-2.svg", "title": "CMS 3", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
     {"img": "/works/art-anime-2.svg", "title": "CMS 4", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
     {"img": "/works/art-anime-2.svg", "title": "CMS 5", "concept": "คอนเซปต์สั้น", "detail": "รายละเอียดเต็ม", "apps": ["ps"]},
