@@ -126,7 +126,10 @@
   <div class="folders">
     {% for f in d.GRAPHIC_FOLDERS %}
     <button class="folder reveal" type="button" data-i="{{ loop.index0 }}" aria-label="{{ f.name }}">
-      <span class="f-back"></span><span class="f-paper"></span>
+      <span class="f-back"></span>
+      {%- set ws = f.works[:3] -%}
+      {%- set rots = {0: [], 1: [0], 2: [-7, 7], 3: [0, -9, 9]}[ws|length] -%}
+      {%- for w in ws %}<span class="f-pic" style="--r:{{ rots[loop.index0] }};--x:{{ (rots[loop.index0] * 1.4)|round(1) }}%;--img:url('{{ w.img }}');z-index:{{ 4 - loop.index0 }}"></span>{% endfor %}
       <span class="f-front"><b>{{ f.name }}</b><small>{{ f.works|length }} works</small></span>
     </button>
     {% endfor %}
