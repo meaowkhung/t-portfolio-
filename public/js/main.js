@@ -39,7 +39,31 @@ if (photo.complete && !photo.naturalWidth) photoFail();
 
 /* ---------- บัตรห้อยคอ: ตกลงมา แกว่ง ลาก หมุน ---------- */
 (() => {
-  const stage = $('#badge-stage'), badge = $('#badge'), card = $('#card3d'), L = $('#strap-l'), R = $('#strap-r');
+  const stage = $('#badge-stage'), badge = $('#badge'), card = $('#card3d'), SL = $$('.sl', stage), SR = $$('.sr', stage); let lastD = '';
+  /* สายคล้องเป็นริบบิ้นเส้นเดียวต่อเนื่อง บิดตามองศาบัตร (บิดมากที่ปลายล่าง ไม่บิดที่ไหล่) */
+  const NS = 'http://www.w3.org/2000/svg', rib = $('#ribbon'), N = 22, SEG = 2 * N - 1, strapText = $('#strapText');
+  const layers = [['#12081f', 7, 1, 'round'], ['#fff', 3, .2, 'round'], ['url(#strapGrad)', 0, 1, 'round'], ['url(#weave)', 0, 1, 'butt'], ['#fff', -1, .12, 'butt']].map(([stroke, , op, cap]) => {
+    const g = document.createElementNS(NS, 'g'); rib.appendChild(g);
+    return [...Array(SEG)].map(() => { const p = document.createElementNS(NS, 'path'); p.setAttribute('fill', 'none'); p.setAttribute('stroke', stroke); p.setAttribute('stroke-opacity', op); p.setAttribute('stroke-linecap', cap); g.appendChild(p); return p; });
+  });
+  const pad = [7, 3, 0, 0, -1];
+  const bez = (c, t) => { const u = 1 - t; return [u * u * c[0] + 2 * u * t * c[2] + t * t * c[4], u * u * c[1] + 2 * u * t * c[3] + t * t * c[5]]; };
+  function drawStrap(L, R, deg) {
+    const pts = [];
+    for (let i = 0; i < N; i++) { const t = i / (N - 1); pts.push([...bez(L, t), t]); }
+    for (let i = N - 1; i >= 0; i--) { const t = i / (N - 1); pts.push([...bez(R, t), t]); }
+    for (let k = 0; k < SEG; k++) {
+      const a = pts[k], b = pts[k + 1], s = (a[2] + b[2]) / 2;
+      const c = Math.cos(deg * s * s * Math.PI / 180), w = Math.max(1.6, 29 * Math.abs(c));
+      const d = `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+      for (let l = 0; l < 5; l++) {
+        const p = layers[l][k]; p.setAttribute('d', d);
+        p.setAttribute('stroke-width', (l === 4 ? w * .31 : w + pad[l]).toFixed(1));
+        if (l === 2) p.setAttribute('stroke', c < 0 ? 'url(#strapBack)' : 'url(#strapGrad)');
+      }
+    }
+    strapText.style.opacity = Math.max(0, Math.cos(deg * Math.PI / 180) * 1.3 - .3).toFixed(2);
+  }
   const REST = 150;
   let x = 0, y = -720, vx = 0, vy = 0, ry = 0, vr = 0, target = 0;
   let drag = null, started = false, last = 0;
@@ -84,9 +108,15 @@ if (photo.complete && !photo.naturalWidth) photoFail();
     const angle = -x * .09, cx = stage.clientWidth / 2, top = REST + y;
     badge.style.transform = `translate(${x}px,${top}px) rotate(${angle}deg)`;
     card.style.transform = `rotateY(${ry}deg)`;
-    const ex = cx + x, ey = top - 18, my = (ey - 80) / 2;
-    L.setAttribute('d', `M${cx - 62} -90 Q${cx - 40 + x * .2} ${my} ${ex - 6} ${ey}`);
-    R.setAttribute('d', `M${cx + 62} -90 Q${cx + 40 + x * .2} ${my} ${ex + 6} ${ey}`);
+    const jx = cx + x, jy = top - 74, sy = -110, ey = jy - 8, my = (ey + sy) / 2;
+    const L = [cx - 74, sy, cx - 50 + x * .2, my, jx - 1, ey], R = [cx + 74, sy, cx + 50 + x * .2, my, jx + 1, ey];
+    const key = L.join() + R.join() + ry.toFixed(1);
+    if (key !== lastD) { lastD = key; drawStrap(L, R, ry); SL.forEach(p => p.setAttribute('d', `M${L[0]} ${L[1]} Q${L[2]} ${L[3]} ${L[4]} ${L[5]}`)); SR.forEach(p => p.setAttribute('d', `M${R[0]} ${R[1]} Q${R[2]} ${R[3]} ${R[4]} ${R[5]}`)); }
+    /* แสงสะท้อนตามมุมจริง: แสงจากซ้ายบน ปลายบัตรหันเข้าหาแสงถึงจะวาบ */
+    let th = ((ry % 360) + 540) % 360 - 180; if (th > 90) th -= 180; else if (th < -90) th += 180;
+    const hot = Math.exp(-Math.pow((th + 26) / 20, 2));
+    card.style.setProperty('--g', (62 - th * .9 + x * .08).toFixed(1) + '%');
+    card.style.setProperty('--ga', (.04 + .4 * hot + .1 * Math.min(1, (Math.abs(vr) + Math.abs(vx)) / 500)).toFixed(3));
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
