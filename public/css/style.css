@@ -311,3 +311,21 @@ background:conic-gradient(from var(--a),#ff2ea633 0 55%,#ff2ea6 74%,#fff 78%,#ff
 .hw .cb .sd.l{left:0;transform:rotateY(90deg)}.hw .cb .sd.r{left:32px;transform:rotateY(90deg)}
 
 .slab{position:absolute;inset:0;border-radius:20px;display:block;background:linear-gradient(135deg,#dcd8e6,#8f8a9f);-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 270 420' preserveAspectRatio='none'><path fill-rule='evenodd' d='M20 0H250A20 20 0 0 1 270 20V400A20 20 0 0 1 250 420H20A20 20 0 0 1 0 400V20A20 20 0 0 1 20 0ZM116 15H154A7.5 7.5 0 0 1 154 30H116A7.5 7.5 0 0 1 116 15Z'/></svg>") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 270 420' preserveAspectRatio='none'><path fill-rule='evenodd' d='M20 0H250A20 20 0 0 1 270 20V400A20 20 0 0 1 250 420H20A20 20 0 0 1 0 400V20A20 20 0 0 1 20 0ZM116 15H154A7.5 7.5 0 0 1 154 30H116A7.5 7.5 0 0 1 116 15Z'/></svg>") 0 0/100% 100% no-repeat;}
+
+/* ===== เอฟเฟคหัวข้อ ===== */
+.mh .ch,.dt .ch{display:inline-block;position:relative}
+.mh .ch>.g{display:inline-block;opacity:0}
+.mh .ch>.s{position:absolute;left:50%;top:50%;width:.5em;height:.5em;margin:-.25em 0 0 -.25em;opacity:0;pointer-events:none}
+.shard{position:absolute;left:50%;top:50%;pointer-events:none}
+.dt{position:relative}
+.dt .ch{opacity:0}
+.dt .ch>.g{display:inline-block}
+.dt .ch.idl{opacity:0}
+.dt .ch>.dotp{position:absolute;left:0;top:0;opacity:0}
+.fxu{position:absolute;height:4px;border-radius:4px;background:linear-gradient(90deg,#ff1f8e,#ff5cbc);box-shadow:0 0 10px 2px #ff2ea6cc,0 0 26px 6px #ff2ea688;transform-origin:left center;transform:scaleX(0);pointer-events:none;text-shadow:none}
+.fxc{position:absolute;left:-2px;top:-2px;width:26px;height:34px;opacity:0;pointer-events:none;filter:drop-shadow(0 0 6px #ff2ea6);z-index:5;transform-origin:2px 2px}
+.about-text p.typing>span:first-child::after,.about-text p.typing::after{content:none}
+.about-text p.typing>span:first-child::after{content:"";display:inline-block;width:.5em;height:1em;vertical-align:-.12em;margin-left:2px;background:#ff2ea6;animation:blink .45s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.skills li.stg,.folder.stg{opacity:0;translate:0 34px;scale:.9;transition:opacity .6s var(--d,0s),translate .6s var(--d,0s),scale .6s var(--d,0s),transform .25s,border-color .2s,box-shadow .2s,filter .3s}
+.skills li.stg.on,.folder.stg.on{opacity:1;translate:0 0;scale:1}
