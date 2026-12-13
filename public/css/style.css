@@ -36,10 +36,9 @@ box-shadow:0 0 14px #ff2ea655,inset 0 0 12px #ff2ea633;background:#0b0512aa;tran
 .about-box{padding:clamp(22px,3.5vw,46px);border-radius:26px;border:2px solid transparent;
 background:linear-gradient(#08040fe8,#08040fe8) padding-box,linear-gradient(90deg,var(--pink),var(--violet),var(--blue)) border-box;
 box-shadow:-18px 0 55px -8px #ff2ea699,18px 0 55px -8px #4356ff99}
-.about .kicker{font:700 clamp(48px,7vw,96px)/1 var(--head);letter-spacing:.02em;margin:0 0 4px;text-shadow:0 0 26px #ff2ea688}
-.about h2{font-size:clamp(20px,2.4vw,28px);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#e9ddff;margin-bottom:14px}
+.about .kicker{font:700 clamp(48px,7vw,96px)/1 var(--head);letter-spacing:.02em;margin:0 0 10px;text-shadow:0 0 26px #ff2ea688}
 .about p{margin-bottom:10px;font-size:14.5px}
-.about h3{margin:24px 0 12px;font-size:17px}
+.about h3{margin:32px 0 14px;font-size:17px}
 .about .skills li{font-size:12.5px;padding:6px 12px}
 .skills{display:flex;flex-wrap:wrap;gap:10px}
 .skills li{display:flex;align-items:center;gap:9px;padding:8px 14px;border-radius:12px;border:1px solid #ffffff2b;background:#ffffff0a;font-size:14px;transition:.2s}
@@ -61,15 +60,16 @@ background:linear-gradient(transparent 52%,#0d0916f0 78%),url("data:image/svg+xm
 box-shadow:0 0 36px #8a3dff66}
 .back{transform:rotateY(180deg)}
 .badge-top{font:700 15px var(--head);letter-spacing:.34em;margin-bottom:6px}
-.photo{position:relative;width:214px;height:284px;border-radius:14px;overflow:hidden;display:grid;place-items:center;
+.photo{position:relative;width:214px;height:266px;border-radius:14px;overflow:hidden;display:grid;place-items:center;
 background:linear-gradient(160deg,#2b1740,#141a45);border:2px solid var(--pink)}
 .photo i{font-size:74px;color:#ffffff55}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .face strong{font-size:16px;letter-spacing:.04em;line-height:1.3}
 .face.back strong{font-size:24px;letter-spacing:.08em}
-.face .cta{color:#ff2ea6;font:700 15px var(--head);letter-spacing:.1em;text-shadow:0 0 10px #ff2ea6aa;margin-top:2px}.face small{color:var(--muted);font-size:12px}
+.face .cta{color:#ff6ac6;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;font:700 15px var(--head);letter-spacing:.1em;text-shadow:0 0 10px #ff2ea688;margin-top:2px}.face small{color:var(--muted);font-size:12px}
 .fit{display:block;width:100%;white-space:nowrap;overflow:hidden;text-align:center}
 .face .uni{color:#fff;font-size:13px;margin-top:4px}.face .fac{color:#d9cdf0;font-size:11px}
-.face.front{padding:20px 14px 14px;gap:4px}
+.face.front{padding:20px 14px 28px;gap:6px}
+.face.front strong{margin-top:12px}
 .barcode{margin-top:auto;width:80%;height:26px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px,#fff 4px 7px,transparent 7px 9px)}
 #qr{width:220px;height:220px;background:#fff;border-radius:12px;margin:2px 0}
 .hint{position:absolute;top:596px;width:100%;text-align:center;color:var(--muted);font-size:13px}
@@ -244,3 +244,11 @@ border-radius:6px 16px 16px 16px;border:1.5px solid #ff7fc8;background:linear-gr
 .contact .socials a{width:54px;height:54px;font-size:23px}
 .contact .socials span{top:62px}
 @media (hover:none){#cursor-star::before{animation:none}}
+
+/* กรอบ About: แสงชมพูบานเย็นวิ่งวนรอบ */
+.about-box{position:relative}
+.about-box::before,.about-box::after{content:"";position:absolute;inset:-3px;border-radius:29px;padding:3px;pointer-events:none;
+background:conic-gradient(from var(--a),#ff2ea633 0 55%,#ff2ea6 74%,#fff 78%,#ff2ea633 80%);animation:run 4s linear infinite;
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.about-box::after{filter:blur(10px)}
+@media (prefers-reduced-motion:reduce){.about-box::before,.about-box::after{animation:none}}
