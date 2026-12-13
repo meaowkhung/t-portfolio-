@@ -8,6 +8,8 @@ import re
 def drive(url):
     """แปลงลิงก์รูปใน Google Drive ให้เว็บแสดงเป็นรูปได้"""
     m = re.search(r"/d/([\w-]+)|[?&]id=([\w-]+)", url)
+    if not m:
+        return url
     fid = m.group(1) or m.group(2)
     return f"https://drive.google.com/thumbnail?id={fid}&sz=w1600"
 
@@ -67,8 +69,8 @@ GRAPHIC_FOLDERS = [
         _w("/works/graphic-wide-2.svg", "ผลงาน 2", "เขียนคอนเซปต์ของงานตรงนี้", ["ps"]),
     ]},
     {"name": "Signs & Promote", "works": [
-        _w(drive("https://drive.google.com/file/d/1XrJWJHxpIIts75x4ButNoSKupvRdpj3b/view?usp=drivesdk", "Digital Learning", "ผลงานจากการสอบไฟนอลปฏิบัติ ซึ่งได้รับโจทย์ให้ออกแบบโปสเตอร์เชิญชวนเรียรู้เกี่ยวกับ Digital lerning โดนการออกแบบจะต้องสอดคล้องเหมาะสมกับหัวข้อที่กำหนดดูทันสมัย ง่าย แลแะน่าดึงดูดทุกวัย", ["canva"]),
-        _w(drive("https://drive.google.com/file/d/1_zDQmWayAxB3JWY3_diI_XdeGCdDyVRz/view?usp=drivesdk", "Scoreboard FOOTBALL", "ได้รับมอบหมายให้ทำสกอบอลรอบชิงให้ดูอลังกาลพรีเมียม", ["Adobe Photoshop", "canva"]),
+        _w(drive("https://drive.google.com/file/d/1XrJWJHxpIIts75x4ButNoSKupvRdpj3b/view?usp=drivesdk"), "Digital Learning", "ผลงานจากการสอบไฟนอลปฏิบัติ ซึ่งได้รับโจทย์ให้ออกแบบโปสเตอร์เชิญชวนเรียรู้เกี่ยวกับ Digital lerning โดนการออกแบบจะต้องสอดคล้องเหมาะสมกับหัวข้อที่กำหนดดูทันสมัย ง่าย แลแะน่าดึงดูดทุกวัย", ["canva"]),
+        _w(drive("https://drive.google.com/file/d/1_zDQmWayAxB3JWY3_diI_XdeGCdDyVRz/view?usp=drivesdk"), "Scoreboard FOOTBALL", "ได้รับมอบหมายให้ทำสกอบอลรอบชิงให้ดูอลังกาลพรีเมียม", ["Adobe Photoshop", "canva"]),
     ]},
     {"name": "Posters", "works": [
         _w("/works/graphic-tall-1.svg", "โปสเตอร์ 1", "เขียนคอนเซปต์ของงานตรงนี้", ["ps"]),
@@ -114,7 +116,7 @@ ARTS = {}
 
 ARTS["line"] = [
     _w(drive("https://drive.google.com/file/d/1gUuhoI20Zx0oK2p2fexkE4xl0kp-WsOP/view?usp=drivesdk"), "Anatomy", "เป็นภาพที่ดิฉันได้ฝึกวาดสตัดดี้อนาโตมี่แบบเร็วๆ", ["Ibispaint X"]),
-    _w(drive("/works/art-line-2.svg"), "ลายเส้น 2", "คอนเซปต์สั้น", ["ps"], "รายละเอียดเต็ม"),
+    _w("/works/art-line-2.svg", "ลายเส้น 2", "คอนเซปต์สั้น", ["ps"], "รายละเอียดเต็ม"),
 ]
 
 ARTS["design"] = [
