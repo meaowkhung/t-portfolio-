@@ -38,6 +38,7 @@
 
 <section id="about" class="about">
   <div class="about-box reveal">
+    <p class="kicker">Graphic</p>
     <h2>About Me</h2>
     {% for p in d.ABOUT %}<p>{{ p }}</p>{% endfor %}
     <h3>Skills &amp; Programs</h3>
@@ -62,14 +63,13 @@
             <img src="{{ d.PHOTO }}" data-backup="{{ d.PHOTO_BACKUP }}" alt="รูปของ {{ d.NAME }}" referrerpolicy="no-referrer" draggable="false">
           </div>
           <strong class="fit">{{ d.NAME }}</strong>
-          <small class="role fit">{{ d.ROLE }}</small>
           <small class="uni fit">{{ d.UNIVERSITY or 'มหาวิทยาลัยราชภัฏนครราชสีมา' }}</small>
           <small class="fac fit">{{ d.FACULTY or 'คณะวิทยาศาสตร์และเทคโนโลยี สาขาเทคโนโลยีดิจิทัลมีเดีย' }}</small>
         </div>
         <div class="face back">
           <div class="badge-top">SCAN ME</div>
           <canvas id="qr" width="360" height="360" data-url="{{ d.QR_URL }}"></canvas>
-          <strong>MY PORTFOLIO</strong><small>สแกนเพื่อดูผลงาน</small>
+          <strong>My Work</strong><small class="cta">Scan or click Here</small>
           <div class="barcode"></div>
         </div>
       </div>
