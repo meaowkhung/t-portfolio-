@@ -61,7 +61,7 @@
     <circle cx="245" cy="58" r="50" fill="none" stroke="#e8c36f" stroke-width="6"/>
     <rect y="98" width="30" height="3" fill="#19d3f0"/><rect x="262" y="98" width="8" height="3" fill="#19d3f0"/>
     <path d="M0 282L270 152" stroke="#fff" stroke-opacity=".85" stroke-width="1.5"/><path d="M0 292L270 162" stroke="#ff2ea6" stroke-opacity=".65"/>
-    <path d="M25 14v16M17 22h16M232 382v16M224 390h16" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>
+    
     <rect width="270" height="420" fill="url(#caVig)"/>
     <rect x="116" y="15" width="38" height="15" rx="7.5" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="2.5"/>
     <rect x="115" y="14" width="40" height="17" rx="8.5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1"/>
@@ -70,18 +70,17 @@
     <svg class="lanyard" aria-hidden="true">
       <defs><linearGradient id="strapGrad" gradientUnits="userSpaceOnUse" x1="0" y1="-120" x2="0" y2="120"><stop stop-color="#ff2ea6"/><stop offset=".55" stop-color="#8a3dff"/><stop offset="1" stop-color="#4356ff"/></linearGradient>
         <pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="4" height="1.3" fill="#000" opacity=".16"/><rect y="2" width="4" height="0.7" fill="#fff" opacity=".07"/></pattern></defs>
-      <g class="strand">
-        <path class="sl" stroke="#12081f" stroke-width="36"/><path class="sl" stroke="#ffffff" stroke-opacity=".2" stroke-width="32"/><path class="sl" id="strap-l" stroke="url(#strapGrad)" stroke-width="29"/><path class="sl" stroke="url(#weave)" stroke-width="29"/><path class="sl" stroke="#fff" stroke-opacity=".12" stroke-width="9"/>
+      <linearGradient id="strapBack" gradientUnits="userSpaceOnUse" x1="0" y1="-120" x2="0" y2="120"><stop stop-color="#7a1d5c"/><stop offset=".55" stop-color="#4a2490"/><stop offset="1" stop-color="#2b3290"/></linearGradient>
+      <g id="ribbon"></g>
+      <path class="sl" id="strap-l"/><path class="sr" id="strap-r"/>
+      <g id="strapText">
         <text class="st" dy="4"><textPath href="#strap-l" startOffset="8%">GET A JOB</textPath></text><text class="st" dy="4"><textPath href="#strap-l" startOffset="52%">GET A JOB</textPath></text>
-      </g>
-      <g class="strand">
-        <path class="sr" stroke="#12081f" stroke-width="36"/><path class="sr" stroke="#ffffff" stroke-opacity=".2" stroke-width="32"/><path class="sr" id="strap-r" stroke="url(#strapGrad)" stroke-width="29"/><path class="sr" stroke="url(#weave)" stroke-width="29"/><path class="sr" stroke="#fff" stroke-opacity=".12" stroke-width="9"/>
         <text class="st" dy="4"><textPath href="#strap-r" startOffset="8%">GET A JOB</textPath></text><text class="st" dy="4"><textPath href="#strap-r" startOffset="52%">GET A JOB</textPath></text>
       </g>
     </svg>
     <div class="badge" id="badge" tabindex="0" role="button" aria-label="บัตรประจำตัว กดเพื่อพลิก ลากเพื่อหมุน">
       <div class="card3d" id="card3d">
-        <i class="edge l"></i><i class="edge r"></i><i class="edge t"></i><i class="edge b"></i>
+        <i class="slab" style="transform:translateZ(-1px)"></i><i class="slab" style="transform:translateZ(-.5px)"></i><i class="slab" style="transform:translateZ(0px)"></i><i class="slab" style="transform:translateZ(.5px)"></i><i class="slab" style="transform:translateZ(1px)"></i>
         <div class="hw" aria-hidden="true">
           <div class="m cb"><i class="sd l"></i><i class="sd r"></i><b style="transform:translateZ(-3.00px)"></b><b style="transform:translateZ(-2.50px)"></b><b style="transform:translateZ(-2.00px)"></b><b style="transform:translateZ(-1.50px)"></b><b style="transform:translateZ(-1.00px)"></b><b style="transform:translateZ(-0.50px)"></b><b style="transform:translateZ(0.00px)"></b><b style="transform:translateZ(0.50px)"></b><b style="transform:translateZ(1.00px)"></b><b style="transform:translateZ(1.50px)"></b><b style="transform:translateZ(2.00px)"></b><b style="transform:translateZ(2.50px)"></b><b class="f" style="transform:translateZ(3.00px)"></b></div>
           <div class="m ey"><b style="transform:translateZ(-1.80px)"></b><b style="transform:translateZ(-1.20px)"></b><b style="transform:translateZ(-0.60px)"></b><b style="transform:translateZ(0.00px)"></b><b style="transform:translateZ(0.60px)"></b><b style="transform:translateZ(1.20px)"></b><b class="f" style="transform:translateZ(1.80px)"></b></div>
