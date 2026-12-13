@@ -351,3 +351,227 @@ function fitText() {
   });
 }
 fitText(); addEventListener('load', fitText); document.fonts?.ready.then(fitText);
+
+/* ======================================================================
+   เอฟเฟคหัวข้อ: About (Graphic / ข้อความ / Skills) + หัวข้อ Graphic Design + โฟลเดอร์
+   เลื่อนเข้า = เล่นเข้า, เลื่อนผ่านไป = เล่นออก, เลื่อนกลับมา = เล่นซ้ำ
+   ====================================================================== */
+(() => {
+  if (calm) return;
+  const COLORS = ['#ff2ea6', '#8a3dff', '#4356ff', '#19d3f0', '#ffd23f', '#3ddc84', '#ff7a3d'];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const TRI = 'polygon(50% 0,100% 100%,0 100%)', DIA = 'polygon(50% 0,100% 50%,50% 100%,0 50%)';
+  const afterIntro = fn => window.__introDone ? fn() : addEventListener('introdone', fn, { once: true });
+  const fin = a => a.finished.catch(() => { });
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const cancelAll = el => el.getAnimations({ subtree: true }).forEach(a => a.cancel());
+
+  function watch(el, fx, th = .35, ex = .12) {
+    let st = 'hidden';
+    new IntersectionObserver(es => {
+      const e = es[es.length - 1], r = e.intersectionRatio;
+      if (r >= th) { if (st !== 'shown') { st = 'shown'; afterIntro(() => { if (st === 'shown') fx.enter(); }); } }
+      else if (r <= ex) {
+        if (e.boundingClientRect.top < 0) { if (st === 'shown') { st = 'gone'; if (window.__introDone) fx.exit(); } }
+        else if (r <= .12 && st !== 'hidden') { st = 'hidden'; fx.reset(); }
+      }
+    }, { threshold: [0, .12, ex, th].sort((x, y) => x - y) }).observe(el);
+  }
+
+  function letters(el, cls) {
+    const text = el.textContent.trim(); el.setAttribute('aria-label', text); el.textContent = '';
+    el.classList.remove('reveal'); el.classList.add(cls);
+    const list = [];
+    [...text].forEach(c => {
+      if (c === ' ') { el.appendChild(document.createTextNode(' ')); return; }
+      const sp = make('span', { className: 'ch' });
+      sp.setAttribute('aria-hidden', 'true');
+      list.push({ c, sp }); el.appendChild(sp);
+    });
+    return { text, list };
+  }
+
+  /* ---------- 1) เลขาคณิต -> ตัวอักษร / แตกกระจายตอนออก ---------- */
+  function morphHeading(el) {
+    const { list } = letters(el, 'mh');
+    list.forEach(({ c, sp }, i) => {
+      sp.append(make('span', { className: 'g', textContent: c }));
+      const s = make('span', { className: 's' });
+      const k = i % 4; s.style.background = COLORS[(i * 3) % COLORS.length];
+      s.style.boxShadow = `0 0 14px ${COLORS[(i * 3) % COLORS.length]}`;
+      if (k === 0) s.style.borderRadius = '50%'; else if (k === 1) s.style.clipPath = TRI; else if (k === 3) s.style.clipPath = DIA;
+      sp.append(s);
+    });
+    const enter = () => {
+      cancelAll(el);
+      list.forEach(({ sp }, i) => {
+        const g = sp.firstChild, s = sp.lastChild, d = i * 75, k = i % 4;
+        s.animate([
+          { opacity: 0, transform: 'scale(0) rotate(-120deg)' },
+          { opacity: 1, transform: 'scale(1.25) rotate(0deg)', offset: .28 },
+          { opacity: 1, transform: 'scale(1) rotate(200deg)', borderRadius: k === 2 ? '50%' : undefined, offset: .6 },
+          { opacity: 0, transform: 'scale(.2) rotate(380deg)', borderRadius: '50%' }
+        ], { duration: 1000, delay: d, easing: 'ease-in-out', fill: 'both' });
+        g.animate([
+          { opacity: 0, transform: 'scale(.3) rotate(-25deg)', filter: 'blur(8px)', offset: 0 },
+          { opacity: 0, transform: 'scale(.3) rotate(-25deg)', filter: 'blur(8px)', offset: .5 },
+          { opacity: 1, transform: 'scale(1) rotate(0deg)', filter: 'blur(0)', offset: 1 }
+        ], { duration: 1000, delay: d, easing: 'ease-out', fill: 'both' });
+      });
+    };
+    const exit = () => {
+      cancelAll(el);
+      list.forEach(({ sp }, i) => {
+        const g = sp.firstChild; sp.lastChild.style.opacity = 0;
+        g.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.3)' }], { duration: 260, delay: i * 30, fill: 'both' });
+        for (let n = 0; n < 6; n++) {
+          const sh = make('span', { className: 'shard' }), z = rnd(6, 17), col = COLORS[(Math.random() * COLORS.length) | 0], k = n % 3;
+          Object.assign(sh.style, { width: z + 'px', height: z + 'px', margin: -z / 2 + 'px 0 0 ' + -z / 2 + 'px', background: col, boxShadow: `0 0 10px ${col}` });
+          if (k === 0) sh.style.borderRadius = '50%'; else if (k === 1) sh.style.clipPath = TRI;
+          sp.append(sh);
+          const ang = rnd(0, Math.PI * 2), dist = rnd(50, 170);
+          const a = sh.animate([
+            { opacity: 1, transform: 'translate(0,0) scale(1) rotate(0)' },
+            { opacity: 1, transform: `translate(${Math.cos(ang) * dist * .6}px,${Math.sin(ang) * dist * .6}px) scale(1) rotate(${rnd(-200, 200)}deg)`, offset: .5 },
+            { opacity: 0, transform: `translate(${Math.cos(ang) * dist}px,${Math.sin(ang) * dist + 30}px) scale(.1) rotate(${rnd(-400, 400)}deg)` }
+          ], { duration: rnd(700, 1100), delay: i * 30, easing: 'ease-out', fill: 'both' });
+          fin(a).then(() => sh.remove());
+        }
+      });
+    };
+    const reset = () => { cancelAll(el); $$('.shard', el).forEach(s => s.remove()); list.forEach(({ sp }) => { sp.lastChild.style.opacity = ''; }); };
+    watch(el, { enter, exit, reset }, .5, .6);
+  }
+
+  /* ---------- 2) พิมพ์ข้อความเร็ว ๆ ---------- */
+  function typeBlock(box) {
+    const items = $$('p', box).map(p => {
+      const text = p.textContent.trim(); p.textContent = '';
+      const a = make('span'), b = make('span', { textContent: text }); b.style.visibility = 'hidden';
+      p.append(a, b); return { p, a, b, text };
+    });
+    let tok = 0;
+    const set = (it, n) => { it.a.textContent = it.text.slice(0, n); it.b.textContent = it.text.slice(n); };
+    const reset = () => { tok++; items.forEach(it => { set(it, 0); it.p.classList.remove('typing'); }); };
+    const enter = () => {
+      reset(); const my = ++tok, total = items.reduce((n, it) => n + it.text.length, 0), t0 = performance.now(), speed = 560;
+      const step = now => {
+        if (my !== tok) return;
+        let left = Math.floor((now - t0) * speed / 1000);
+        items.forEach(it => {
+          const n = Math.max(0, Math.min(it.text.length, left)); left -= it.text.length; set(it, n);
+          it.p.classList.toggle('typing', n > 0 && n < it.text.length);
+        });
+        if ((now - t0) * speed / 1000 < total) requestAnimationFrame(step);
+        else items.forEach(it => { set(it, it.text.length); it.p.classList.remove('typing'); });
+      };
+      requestAnimationFrame(step);
+    };
+    watch(box, { enter, exit: reset, reset }, .3);
+  }
+
+  /* ---------- 3) ผุดทีละอัน (โปรแกรม / โฟลเดอร์) ---------- */
+  function stagger(container, sel, wait = 0) {
+    const els = $$(sel, container); els.forEach(e => { e.classList.remove('reveal'); e.classList.add('stg'); });
+    const set = (step, on) => { els.forEach((e, i) => e.style.setProperty('--d', (i * step).toFixed(2) + 's')); void container.offsetWidth; els.forEach(e => e.classList.toggle('on', on)); };
+    let tm; const clr = () => clearTimeout(tm);
+    watch(container, { enter: () => { clr(); tm = setTimeout(() => set(.1, true), wait); }, exit: () => { clr(); set(.08, false); }, reset: () => { clr(); set(0, false); } }, .25);
+  }
+
+  /* ---------- 4) หัวข้อ Graphic Design: เมาส์ลากเส้น -> ตัวอักษรเด้งขึ้น -> เมาส์กลายเป็นจุด i ---------- */
+  function measureDot(g) {
+    const cs = getComputedStyle(g), size = parseFloat(cs.fontSize);
+    const cv = document.createElement('canvas'), W = Math.ceil(size * 1.2), H = Math.ceil(size * 2), b = Math.round(size * 1.3);
+    cv.width = W; cv.height = H; const cx = cv.getContext('2d', { willReadFrequently: true });
+    cx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; cx.textBaseline = 'alphabetic'; cx.fillStyle = '#000'; cx.fillText('i', size * .15, b);
+    const m = cx.measureText('i'), asc = m.fontBoundingBoxAscent || size * .95, desc = m.fontBoundingBoxDescent || size * .25;
+    const lh = parseFloat(cs.lineHeight) || size * 1.2, baseBox = (lh - (asc + desc)) / 2 + asc;
+    const data = cx.getImageData(0, 0, W, H).data, rows = [];
+    for (let y = 0; y < H; y++) { let ink = false; for (let x = 0; x < W; x++) if (data[(y * W + x) * 4 + 3] > 60) { ink = true; break; } rows.push(ink); }
+    const runs = []; let s = -1;
+    rows.forEach((v, y) => { if (v && s < 0) s = y; if (!v && s >= 0) { runs.push([s, y - 1]); s = -1; } });
+    let d0, d1, s0;
+    if (runs.length >= 2) { d0 = runs[0][0]; d1 = runs[0][1]; s0 = runs[1][0]; } else { d0 = b - size * .78; d1 = b - size * .62; s0 = b - size * .55; }
+    const toBox = y => baseBox + (y - b);
+    return { cut: toBox((d1 + s0) / 2), dotMid: toBox((d0 + d1) / 2), base: baseBox };
+  }
+
+  function titleDraw(el) {
+    const { text, list } = letters(el, 'dt');
+    const li = list.map(l => l.c).lastIndexOf('i'); let idl = null;
+    list.forEach(({ c, sp }, i) => {
+      sp.append(make('span', { className: 'g', textContent: c }));
+      if (i === li) { sp.classList.add('idl'); idl = { sp, g: sp.firstChild, dot: make('span', { className: 'g dotp', textContent: 'i' }) }; sp.append(idl.dot); }
+    });
+    const ul = make('div', { className: 'fxu' });
+    const cur = make('div', { className: 'fxc', innerHTML: '<svg viewBox="0 0 26 34" width="26" height="34"><path d="M2 2 L2 27 L8.5 21 L13 31.5 L17.5 29.5 L13 19.5 L22 19.5 Z" fill="#fff" stroke="#14061f" stroke-width="2" stroke-linejoin="round"/></svg>' });
+    el.append(ul, cur);
+    let tok = 0;
+    const clear = () => { tok++; cancelAll(el); $$('.tri', el).forEach(x => x.remove()); ul.style.cssText = ''; cur.style.cssText = ''; if (idl) { idl.g.style.clipPath = ''; idl.dot.style.clipPath = ''; } };
+
+    async function enter() {
+      clear(); const my = tok, ok = () => my === tok;
+      try { await document.fonts.ready; } catch (e) { }
+      if (!ok()) return;
+      let md = null; if (idl) { md = measureDot(idl.g); const h = idl.sp.getBoundingClientRect().height; idl.g.style.clipPath = `inset(${md.cut}px 0 0 0)`; idl.dot.style.clipPath = `inset(0 0 ${h - md.cut}px 0)`; idl.dot.style.transformOrigin = `50% ${md.dotMid}px`; }
+      const tr = el.getBoundingClientRect(), rs = list.map(l => l.sp.getBoundingClientRect());
+      const L = Math.min(...rs.map(r => r.left)) - tr.left, R = Math.max(...rs.map(r => r.right)) - tr.left;
+      const fs = parseFloat(getComputedStyle(el).fontSize);
+      const base = rs[0].top - tr.top + (md ? md.base : fs); const Y = base + fs * .16;
+      Object.assign(ul.style, { left: L + 'px', top: Y - 2 + 'px', width: R - L + 'px' });
+      const move = (x0, y0, x1, y1, dur, ease) => cur.animate([{ translate: `${x0}px ${y0}px` }, { translate: `${x1}px ${y1}px` }], { duration: dur, easing: ease, fill: 'both' });
+      cur.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, fill: 'both' });
+      await fin(move(L - 170, Y + 110, L, Y, 750, 'cubic-bezier(.2,.8,.3,1)')); if (!ok()) return;
+      await fin(cur.animate([{ translate: `${L}px ${Y}px`, scale: 1 }, { translate: `${L}px ${Y}px`, scale: .85 }], { duration: 120, fill: 'both' })); if (!ok()) return;
+      const dragT = 1000;
+      cur.animate([{ translate: `${L}px ${Y}px`, scale: .85 }, { translate: `${R}px ${Y}px`, scale: .85 }], { duration: dragT, easing: 'ease-in-out', fill: 'both' });
+      await fin(ul.animate([{ transform: 'scaleX(0)', opacity: 1 }, { transform: 'scaleX(1)', opacity: 1 }], { duration: dragT, easing: 'ease-in-out', fill: 'both' })); if (!ok()) return;
+      cur.animate([{ translate: `${R}px ${Y}px`, scale: .85 }, { translate: `${R}px ${Y}px`, scale: 1 }], { duration: 120, fill: 'both' });
+      let last;
+      list.forEach(({ sp }, i) => {
+        last = sp.animate([
+          { opacity: 0, transform: 'translateY(.3em) scale(.2)' },
+          { opacity: 1, transform: 'translateY(-.28em) scale(1.15)', offset: .55 },
+          { opacity: 1, transform: 'translateY(0) scale(1)' }
+        ], { duration: 520, delay: i * 70, easing: 'cubic-bezier(.3,.9,.4,1)', fill: 'both' });
+      });
+      await fin(last); if (!ok()) return;
+      await sleep(150); if (!ok()) return;
+      const fade = ul.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 550, fill: 'both' });
+      if (idl) {
+        const r = idl.sp.getBoundingClientRect(), t2 = el.getBoundingClientRect(), dx = r.left - t2.left + r.width / 2, dy = r.top - t2.top + md.dotMid;
+        await fin(move(R, Y, dx + 3, dy + 3, 850, 'ease-in-out')); if (!ok()) return;
+        idl.dot.animate([{ opacity: 0, transform: 'scale(.2)' }, { opacity: 1, transform: 'scale(1.35)', offset: .55 }, { opacity: 1, transform: 'scale(1)' }], { duration: 600, easing: 'ease-out', fill: 'both' });
+        await fin(cur.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, fill: 'both' }));
+      } else await fin(cur.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'both' }));
+      await fade.finished.catch(() => { });
+    }
+
+    function exit() {
+      tok++; const my = tok; cancelAll(el); ul.style.opacity = 0; cur.style.opacity = 0;
+      const tr = el.getBoundingClientRect(), rs = list.map(l => l.sp.getBoundingClientRect());
+      const cx = (Math.min(...rs.map(r => r.left)) + Math.max(...rs.map(r => r.right))) / 2, cy = rs[0].top + rs[0].height / 2;
+      const P = [[cx, cy - 62], [cx + 72, cy + 44], [cx - 72, cy + 44]], n = list.length, pts = [];
+      for (let k = 0; k < n; k++) { const t = (k / n) * 3, e = Math.floor(t), f = t - e, a = P[e % 3], b = P[(e + 1) % 3]; pts.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]); }
+      list.forEach(({ sp }, i) => {
+        const r = rs[i], dx = pts[i][0] - (r.left + r.width / 2), dy = pts[i][1] - (r.top + r.height / 2);
+        sp.animate([
+          { opacity: 1, transform: 'translate(0,0) scale(1) rotate(0)' },
+          { opacity: 1, transform: `translate(${dx}px,${dy}px) scale(.42) rotate(${rnd(-25, 25)}deg)`, offset: .5 },
+          { opacity: 1, transform: `translate(${dx}px,${dy}px) scale(.42) rotate(0)`, offset: .62 },
+          { opacity: 0, transform: `translate(${dx}px,${dy + 90}px) scale(.12) rotate(0)` }
+        ], { duration: 1400, delay: i * 12, easing: 'ease-in-out', fill: 'both' });
+      });
+    }
+    watch(el, { enter, exit, reset: clear }, .5, .6);
+  }
+
+  /* ---------- เริ่มใช้งาน ---------- */
+  const k = $('.about .kicker'), h3 = $('.about-box h3'), ab = $('.about-box'), sk = $('.about-box .skills');
+  if (k) morphHeading(k);
+  if (h3) morphHeading(h3);
+  if (ab) { const ps = $$('p', ab); if (ps.length) { const wrap = make('div', { className: 'about-text' }); ps[0].before(wrap); ps.forEach(p => wrap.append(p)); typeBlock(wrap); } }
+  if (sk) stagger(sk, 'li');
+  const gt = $('#graphic .title'); if (gt) titleDraw(gt);
+  const fo = $('#graphic .folders'); if (fo) stagger(fo, '.folder', 2600);
+})();
