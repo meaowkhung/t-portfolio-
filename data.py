@@ -114,12 +114,12 @@ ART_TABS = {
 
 ARTS = {}
 
-ARTS["line"] = [
+ARTS["sketch"] = [
     _w(drive("https://drive.google.com/file/d/1gUuhoI20Zx0oK2p2fexkE4xl0kp-WsOP/view?usp=drivesdk"), "Anatomy", "เป็นภาพที่ดิฉันได้ฝึกวาดสตัดดี้อนาโตมี่แบบเร็วๆ", ["Ibispaint X"]),
     _w("/works/art-line-2.svg", "ลายเส้น 2", "คอนเซปต์สั้น", ["ps"], "รายละเอียดเต็ม"),
 ]
 
-ARTS["2d caracther design"] = [
+ARTS["line"] = [
     _w(drive("https://drive.google.com/file/d/1v1rIeXDIfbRJEk0ypJDVa3y3wT54yxYX/view?usp=drivesdk"),"Krisonraajasri", "แทนไท เป็นชายหนุ่มที่ได้คอนเซปในการสร้างมาจาก ไกรสรราชสีห์ สัตว์จากตำนานป่าหิมพานต์ของไทย ดดยนำมาตีความให้อยู่ในลุกของชายหนุ่มวัยมหาลัยที่ใช้ชีวิตธรรมดาดูเป็นมิตรแต่ยังมีส่วนที่คงความเป็นไกรสรราชสีห์อยู่", ["Ibispaint X"]),
     _w(drive("https://drive.google.com/file/d/1FQPeflkchy9gHL5cQrhehp2Q6mukkNGA/view?usp=drivesdk"), "The God Of Truth", "อาเซน แฝดน้องที่ได้รับแรงบรรดาลใจในการสร้ามาจากเทพแห่งสัจจะ โดยการดีไซน์ให้มีลูกตาหลากหลายตตามตัวเพื่อแฝงความไว้ว่าไม่ว่าจะหลบซ่อนยังไงก็หนีไม่พ้นจากเขาอยู่ดี", ["Ibispaint X"]),
     _w(drive("https://drive.google.com/file/d/1V1L7Zz3V1H7toD7ndnMp95LSLpqh9sVH/view?usp=drivesdk"), "The Lord Of Chaos", "อาวิน แฝดพี่ที่ได้รับแรงบันดาลใจมาจากเจ้าแห่งความโกลาหล ซึ่งเดิมเคยเป็นแฝดพี่ของอาเซนและเป็นถึงเทพแห่งความเป็นระเบียบ แต่ด้วยความริษยาแฝดน้องที่มีแต่คนเอ็นดูและชามากกว่า จึงได้รวมหัวกับพวกปีศาจปั่นหัวล่อลวงให้พวกเทพหันมาสู้กัน จนสุดท้ายอาเซนได้รู้เข้าจึงต้องตัดใจแะขับไล่ผู้เป็นพี่ไปเพื่อปกป้องสมดุลบนแดนสวรรค์เอาไว้ก่อนจะแย่ไปยิ่งกว่านี้", ["Ibispaint X"]),
@@ -132,7 +132,7 @@ ARTS["color"] = [
 ]
 
 ARTS["cg"] = [
-    _w(drive("https://drive.google.com/file/d/1jpPYfEzgud_eXoRrfTBO1aYXjhY4UKAp/view?usp=drivesdk"), "In the Afternon", "ช่วงเวลาช่วงพักเที่ยงหลังเรียนภาคเช้าเสร็จ", ["Ibis paint X"]),
+    _w(drive("https://drive.google.com/file/d/17nQfj0W-1gHl8hMCynQZe8_05N-xlxFv/view?usp=drivesdk"), "In the Afternon", "ช่วงเวลาช่วงพักเที่ยงหลังเรียนภาคเช้าเสร็จ", ["Ibis paint X"]),
     _w(drive("https://drive.google.com/file/d/17nQfj0W-1gHl8hMCynQZe8_05N-xlxFv/view?usp=drivesdk"), "The God of Truth", "ได้คอนเซปมาจากการภาพจำของศาลที่เรารู้จักการมาตีความใหม่ว่าหากมาอยู่ในรูปแบบของบนสวรรค์จะมีห้าตาเช่นไร", ["Ibis paint X"]),
 ]
 
