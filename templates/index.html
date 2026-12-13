@@ -57,13 +57,14 @@
       <span class="clip"></span>
       <div class="card3d" id="card3d">
         <div class="face front">
-          <div class="badge-top">CREATIVE PASS</div>
           <div class="photo">
             <i class="fa-solid fa-user"></i>
             <img src="{{ d.PHOTO }}" data-backup="{{ d.PHOTO_BACKUP }}" alt="รูปของ {{ d.NAME }}" referrerpolicy="no-referrer" draggable="false">
           </div>
-          <strong>{{ d.NAME }}</strong><small>{{ d.ROLE }}</small>
-          <div class="barcode"></div>
+          <strong class="fit">{{ d.NAME }}</strong>
+          <small class="role fit">{{ d.ROLE }}</small>
+          <small class="uni fit">{{ d.UNIVERSITY or 'มหาวิทยาลัยราชภัฏนครราชสีมา' }}</small>
+          <small class="fac fit">{{ d.FACULTY or 'คณะวิทยาศาสตร์และเทคโนโลยี สาขาเทคโนโลยีดิจิทัลมีเดีย' }}</small>
         </div>
         <div class="face back">
           <div class="badge-top">SCAN ME</div>
