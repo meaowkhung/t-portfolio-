@@ -311,3 +311,13 @@ function openFolder(i) {
 $$('.folder').forEach(b => {
   b.addEventListener('click', () => { opener = b; openFolder(+b.dataset.i); });
 });
+
+/* ---------- ข้อความบนบัตรให้พอดีบรรทัดเดียว ---------- */
+function fitText() {
+  $$('.fit').forEach(el => {
+    el.style.fontSize = '';
+    let fs = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth && fs > 7) { fs -= .5; el.style.fontSize = fs + 'px'; }
+  });
+}
+fitText(); addEventListener('load', fitText); document.fonts?.ready.then(fitText);
