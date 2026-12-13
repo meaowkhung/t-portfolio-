@@ -48,28 +48,66 @@
     </ul>
   </div>
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="caTop" x1="0" y1="0" x2="1" y2=".7"><stop offset="0" stop-color="#b8208f"/><stop offset=".55" stop-color="#7a2fc0"/><stop offset="1" stop-color="#4b3ad6"/></linearGradient>
+  <radialGradient id="caVig" cx=".5" cy=".4" r=".8"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+  <pattern id="caDots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.5" fill="#fff" opacity=".5"/></pattern>
+  <clipPath id="caClip"><path d="M0 0H270V152L0 282Z"/></clipPath>
+  <symbol id="cardArt" viewBox="0 0 270 420">
+    <rect width="270" height="420" fill="#0d0916"/>
+    <path d="M20 420L90 330L160 420Z" fill="#4356ff" opacity=".16"/><path d="M150 420L215 350L270 400V420Z" fill="#ff2ea6" opacity=".18"/>
+    <path d="M0 0H270V152L0 282Z" fill="url(#caTop)"/><rect width="270" height="282" fill="url(#caDots)" clip-path="url(#caClip)"/>
+    <circle cx="240" cy="70" r="92" fill="none" stroke="#fff" stroke-opacity=".22"/>
+    <circle cx="245" cy="58" r="50" fill="none" stroke="#e8c36f" stroke-width="6"/>
+    <rect y="98" width="30" height="3" fill="#19d3f0"/><rect x="262" y="98" width="8" height="3" fill="#19d3f0"/>
+    <path d="M0 282L270 152" stroke="#fff" stroke-opacity=".85" stroke-width="1.5"/><path d="M0 292L270 162" stroke="#ff2ea6" stroke-opacity=".65"/>
+    <path d="M25 14v16M17 22h16M232 382v16M224 390h16" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>
+    <rect width="270" height="420" fill="url(#caVig)"/>
+    <rect x="116" y="15" width="38" height="15" rx="7.5" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="2.5"/>
+    <rect x="115" y="14" width="40" height="17" rx="8.5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1"/>
+  </symbol></defs></svg>
   <div class="badge-stage" id="badge-stage">
     <svg class="lanyard" aria-hidden="true">
-      <defs><linearGradient id="strap" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff2ea6"/><stop offset="1" stop-color="#5b4bff"/></linearGradient></defs>
-      <path id="strap-l"/><path id="strap-r"/>
+      <defs><linearGradient id="strapGrad" gradientUnits="userSpaceOnUse" x1="0" y1="-120" x2="0" y2="120"><stop stop-color="#ff2ea6"/><stop offset=".55" stop-color="#8a3dff"/><stop offset="1" stop-color="#4356ff"/></linearGradient>
+        <pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="4" height="1.3" fill="#000" opacity=".16"/><rect y="2" width="4" height="0.7" fill="#fff" opacity=".07"/></pattern></defs>
+      <g class="strand">
+        <path class="sl" stroke="#12081f" stroke-width="36"/><path class="sl" stroke="#ffffff" stroke-opacity=".2" stroke-width="32"/><path class="sl" id="strap-l" stroke="url(#strapGrad)" stroke-width="29"/><path class="sl" stroke="url(#weave)" stroke-width="29"/><path class="sl" stroke="#fff" stroke-opacity=".12" stroke-width="9"/>
+        <text class="st" dy="4"><textPath href="#strap-l" startOffset="8%">GET A JOB</textPath></text><text class="st" dy="4"><textPath href="#strap-l" startOffset="52%">GET A JOB</textPath></text>
+      </g>
+      <g class="strand">
+        <path class="sr" stroke="#12081f" stroke-width="36"/><path class="sr" stroke="#ffffff" stroke-opacity=".2" stroke-width="32"/><path class="sr" id="strap-r" stroke="url(#strapGrad)" stroke-width="29"/><path class="sr" stroke="url(#weave)" stroke-width="29"/><path class="sr" stroke="#fff" stroke-opacity=".12" stroke-width="9"/>
+        <text class="st" dy="4"><textPath href="#strap-r" startOffset="8%">GET A JOB</textPath></text><text class="st" dy="4"><textPath href="#strap-r" startOffset="52%">GET A JOB</textPath></text>
+      </g>
     </svg>
     <div class="badge" id="badge" tabindex="0" role="button" aria-label="บัตรประจำตัว กดเพื่อพลิก ลากเพื่อหมุน">
-      <span class="clip"></span>
       <div class="card3d" id="card3d">
+        <i class="edge l"></i><i class="edge r"></i><i class="edge t"></i><i class="edge b"></i>
+        <div class="hw" aria-hidden="true">
+          <div class="m cb"><i class="sd l"></i><i class="sd r"></i><b style="transform:translateZ(-3.00px)"></b><b style="transform:translateZ(-2.50px)"></b><b style="transform:translateZ(-2.00px)"></b><b style="transform:translateZ(-1.50px)"></b><b style="transform:translateZ(-1.00px)"></b><b style="transform:translateZ(-0.50px)"></b><b style="transform:translateZ(0.00px)"></b><b style="transform:translateZ(0.50px)"></b><b style="transform:translateZ(1.00px)"></b><b style="transform:translateZ(1.50px)"></b><b style="transform:translateZ(2.00px)"></b><b style="transform:translateZ(2.50px)"></b><b class="f" style="transform:translateZ(3.00px)"></b></div>
+          <div class="m ey"><b style="transform:translateZ(-1.80px)"></b><b style="transform:translateZ(-1.20px)"></b><b style="transform:translateZ(-0.60px)"></b><b style="transform:translateZ(0.00px)"></b><b style="transform:translateZ(0.60px)"></b><b style="transform:translateZ(1.20px)"></b><b class="f" style="transform:translateZ(1.80px)"></b></div>
+          <div class="m rg"><b></b><b></b><b></b></div>
+        </div>
         <div class="face front">
+          <svg class="art" viewBox="0 0 270 420" preserveAspectRatio="none" aria-hidden="true"><use href="#cardArt"/></svg>
           <div class="photo">
             <i class="fa-solid fa-user"></i>
             <img src="{{ d.PHOTO }}" data-backup="{{ d.PHOTO_BACKUP }}" alt="รูปของ {{ d.NAME }}" referrerpolicy="no-referrer" draggable="false">
           </div>
-          <strong class="fit">{{ d.NAME }}</strong>
-          <small class="uni fit">{{ d.UNIVERSITY or 'มหาวิทยาลัยราชภัฏนครราชสีมา' }}</small>
-          <small class="fac fit">{{ d.FACULTY or 'คณะวิทยาศาสตร์และเทคโนโลยี สาขาเทคโนโลยีดิจิทัลมีเดีย' }}</small>
+          <strong class="nm fit">{{ d.NAME }}</strong>
+          <div class="info">
+            <span class="uni fit">{{ d.UNIVERSITY or 'มหาวิทยาลัยราชภัฏนครราชสีมา' }}</span>
+            <span class="fac fit">{{ d.FACULTY or 'คณะวิทยาศาสตร์และเทคโนโลยี สาขาเทคโนโลยีดิจิทัลมีเดีย' }}</span>
+          </div>
+          <div class="glare"></div>
         </div>
         <div class="face back">
-          <div class="badge-top">SCAN ME</div>
+          <svg class="art" viewBox="0 0 270 420" preserveAspectRatio="none" aria-hidden="true"><use href="#cardArt"/></svg>
+          <div class="scan">SCAN ME</div>
           <canvas id="qr" width="360" height="360" data-url="{{ d.QR_URL }}"></canvas>
-          <strong>My Work</strong><small class="cta">Scan or click Here</small>
+          <strong class="mw">My Work</strong>
+          <span class="cta">Scan or click Here</span>
           <div class="barcode"></div>
+          <div class="glare"></div>
         </div>
       </div>
     </div>
