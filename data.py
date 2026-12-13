@@ -80,6 +80,10 @@ GRAPHIC_FOLDERS = [
     {"name": "Logo", "works": [
         _w(drive("https://drive.google.com/file/d/13W_uay7vyBqyz3ovWqYAVXPP-zSaLNnP/view?usp=drivesdk"), "Thantai and Tankun", "เป็นงานในชั้นเรียนที่อาจารย์มอบโจทย์ให้ออกแบบโลโก้แก้วน้ำด้วยตัวเองดิฉันจึงใช้เทคนิควาด 2D Art ผสมกับการตกแต่งกราฟฟิกแบบเรียบง่ายเพราะไม่ชอบอะไรที่ดูเยอะเกินไป และยังใช้ได้จริงในทุกสถานะการณ์", ["Ibispaint X", "Adobe Photoshop"]),
     ]},
+     {"name": "Shirt", "works": [
+        _w(drive("https://drive.google.com/file/d/1-lstl3pPdsggl_g5C6IQaB2WrQJrdEc_/view?usp=drivesdk"), "Takorai Games Sport", " ดิฉันได้รับมอยหมายให้ออกแบบเสื้อนักกีฬาตะโกรายเกมส์ของมหาวิทยาลัย โดยมีโจทย์กำหนดว่าต้องการให้สื่อความเป็นไทยผสมผสานกับวิทย์ยาศาสตร์ มีความโดดเด่นรู้ทันทีเมื่อเห็นว่านี่คือคณะวิทย์และเทคโนโลยี", ["Ibispaint X", "Canva"]),
+        _w(drive("https://drive.google.com/file/d/1x9oNkoHydN4rViewZ0khrFU6Xy0xLBKs/view?usp=drivesdk"), "Takorai Games Staff", "ดิฉันยังได้รับมอบบหมายให้ออกแบบเสื้อของสตาฟตะโกรายเกมส์ของทางคณะวิท์และเทคโนโลยี โดยมีโจทย์ให้ธีมสีคล้ายนักกีฬาแต่ต้องมองแล้วยกออกทันทีว่าใครคือสตาฟใครคือนักกีฬา", ["canva","Ibispaint X"]),
+    ]},
 ]
 
 
