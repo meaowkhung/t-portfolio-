@@ -132,7 +132,7 @@ ARTS["color"] = [
 ]
 
 ARTS["cg"] = [
-    _w(drive("https://drive.google.com/file/d/17nQfj0W-1gHl8hMCynQZe8_05N-xlxFv/view?usp=drivesdk"), "In the Afternon", "ช่วงเวลาช่วงพักเที่ยงหลังเรียนภาคเช้าเสร็จ", ["Ibis paint X"]),
+    _w(drive("https://drive.google.com/file/d/1jpPYfEzgud_eXoRrfTBO1aYXjhY4UKAp/view?usp=drivesdk"), "In the Afternon", "ช่วงเวลาช่วงพักเที่ยงหลังเรียนภาคเช้าเสร็จ", ["Ibis paint X"]),
     _w(drive("https://drive.google.com/file/d/17nQfj0W-1gHl8hMCynQZe8_05N-xlxFv/view?usp=drivesdk"), "The God of Truth", "ได้คอนเซปมาจากการภาพจำของศาลที่เรารู้จักการมาตีความใหม่ว่าหากมาอยู่ในรูปแบบของบนสวรรค์จะมีห้าตาเช่นไร", ["Ibis paint X"]),
 ]
 
