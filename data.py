@@ -57,9 +57,11 @@ BG_VIDEO = ""  # มีวิดีโอดาวตกของตัวเอ
 
 
 # ---------- ผลงาน 1 ชิ้น (ใช้ทั้ง Graphic และ 2D Art) ----------
-def _w(img, title, concept, apps, detail=""):
-    """apps = โปรแกรมที่ใช้ (key จาก SKILLS เช่น "ps", "canva", "ai")"""
-    return {"img": img, "title": title, "concept": concept, "apps": apps, "detail": detail}
+def _w(img, title, concept="", apps=None, detail=""):
+    """apps = โปรแกรมที่ใช้ (key จาก SKILLS เช่น "ps", "canva", "ai")  ไม่มีคอนเซปต์ก็ข้ามได้"""
+    if isinstance(concept, (list, tuple)):  # _w(img, ชื่อ, [โปรแกรม]) -> ไม่มีคอนเซปต์
+        concept, apps = "", concept
+    return {"img": img, "title": title, "concept": concept, "apps": apps or [], "detail": detail}
 
 
 # ---------- Graphic design (โฟลเดอร์ 5 หมวด) ----------
@@ -119,7 +121,7 @@ ARTS["sketch"] = [
     _w("/works/art-line-2.svg", "ลายเส้น 2", "คอนเซปต์สั้น", ["ps"], "รายละเอียดเต็ม"),
 ]
 
-ARTS["character"] = [
+ARTS["line"] = [
     _w(drive("https://drive.google.com/file/d/1v1rIeXDIfbRJEk0ypJDVa3y3wT54yxYX/view?usp=drivesdk"),"Krisonraajasri", "แทนไท เป็นชายหนุ่มที่ได้คอนเซปในการสร้างมาจาก ไกรสรราชสีห์ สัตว์จากตำนานป่าหิมพานต์ของไทย ดดยนำมาตีความให้อยู่ในลุกของชายหนุ่มวัยมหาลัยที่ใช้ชีวิตธรรมดาดูเป็นมิตรแต่ยังมีส่วนที่คงความเป็นไกรสรราชสีห์อยู่", ["Ibispaint X"]),
     _w(drive("https://drive.google.com/file/d/1FQPeflkchy9gHL5cQrhehp2Q6mukkNGA/view?usp=drivesdk"), "The God Of Truth", "อาเซน แฝดน้องที่ได้รับแรงบรรดาลใจในการสร้ามาจากเทพแห่งสัจจะ โดยการดีไซน์ให้มีลูกตาหลากหลายตตามตัวเพื่อแฝงความไว้ว่าไม่ว่าจะหลบซ่อนยังไงก็หนีไม่พ้นจากเขาอยู่ดี", ["Ibispaint X"]),
     _w(drive("https://drive.google.com/file/d/1V1L7Zz3V1H7toD7ndnMp95LSLpqh9sVH/view?usp=drivesdk"), "The Lord Of Chaos", "อาวิน แฝดพี่ที่ได้รับแรงบันดาลใจมาจากเจ้าแห่งความโกลาหล ซึ่งเดิมเคยเป็นแฝดพี่ของอาเซนและเป็นถึงเทพแห่งความเป็นระเบียบ แต่ด้วยความริษยาแฝดน้องที่มีแต่คนเอ็นดูและชามากกว่า จึงได้รวมหัวกับพวกปีศาจปั่นหัวล่อลวงให้พวกเทพหันมาสู้กัน จนสุดท้ายอาเซนได้รู้เข้าจึงต้องตัดใจแะขับไล่ผู้เป็นพี่ไปเพื่อปกป้องสมดุลบนแดนสวรรค์เอาไว้ก่อนจะแย่ไปยิ่งกว่านี้", ["Ibispaint X"]),
