@@ -65,26 +65,26 @@ def _w(img, title, concept, apps, detail=""):
 # ---------- Graphic design (โฟลเดอร์ 5 หมวด) ----------
 GRAPHIC_FOLDERS = [
     {"name": "Graphic Design", "works": [
-        _w("/works/graphic-wide-1.svg", "ผลงาน 1", "เขียนคอนเซปต์ของงานตรงนี้", ["ps", "canva"]),
-        _w("/works/graphic-wide-2.svg", "ผลงาน 2", "เขียนคอนเซปต์ของงานตรงนี้", ["ps"]),
+        _w("/works/graphic-wide-1.svg", "ผลงาน 1", ["ps", "canva"]),
+        _w("/works/graphic-wide-2.svg", "ผลงาน 2", ["ps"]),
     ]},
     {"name": "Signs & Promote", "works": [
-        _w(drive("https://drive.google.com/file/d/1XrJWJHxpIIts75x4ButNoSKupvRdpj3b/view?usp=drivesdk"), "Digital Learning", "ผลงานจากการสอบไฟนอลปฏิบัติ ซึ่งได้รับโจทย์ให้ออกแบบโปสเตอร์เชิญชวนเรียรู้เกี่ยวกับ Digital lerning โดนการออกแบบจะต้องสอดคล้องเหมาะสมกับหัวข้อที่กำหนดดูทันสมัย ง่าย แลแะน่าดึงดูดทุกวัย", ["canva"]),
-        _w(drive("https://drive.google.com/file/d/1_zDQmWayAxB3JWY3_diI_XdeGCdDyVRz/view?usp=drivesdk"), "Scoreboard FOOTBALL", "ได้รับมอบหมายให้ทำสกอบอลรอบชิงให้ดูอลังกาลพรีเมียม", ["Adobe Photoshop", "canva"]),
+        _w(drive("https://drive.google.com/file/d/1XrJWJHxpIIts75x4ButNoSKupvRdpj3b/view?usp=drivesdk"), "Digital Learning", ["canva"]),
+        _w(drive("https://drive.google.com/file/d/1_zDQmWayAxB3JWY3_diI_XdeGCdDyVRz/view?usp=drivesdk"), "Scoreboard FOOTBALL", ["Adobe Photoshop", "canva"]),
     ]},
     {"name": "Posters", "works": [
         _w("/works/graphic-tall-1.svg", "โปสเตอร์ 1", "เขียนคอนเซปต์ของงานตรงนี้", ["ps"]),
         _w("/works/graphic-tall-2.svg", "โปสเตอร์ 2", "เขียนคอนเซปต์ของงานตรงนี้", ["canva"]),
     ]},
     {"name": "My Shop", "works": [
-        _w(drive("https://drive.google.com/file/d/108ytAVNsC7iOqjhtnu9x5GCXczL7t5gA/view?usp=drivesdk"), "My Poster promote", "เขียนคอนเซปต์ของงานตรงนี้", ["canva","Ibispaint X"]),
+        _w(drive("https://drive.google.com/file/d/108ytAVNsC7iOqjhtnu9x5GCXczL7t5gA/view?usp=drivesdk"), "My Poster promote CMS", ["canva","Ibispaint X"]),
     ]},
     {"name": "Logo", "works": [
-        _w(drive("https://drive.google.com/file/d/13W_uay7vyBqyz3ovWqYAVXPP-zSaLNnP/view?usp=drivesdk"), "Thantai and Tankun", "เป็นงานในชั้นเรียนที่อาจารย์มอบโจทย์ให้ออกแบบโลโก้แก้วน้ำด้วยตัวเองดิฉันจึงใช้เทคนิควาด 2D Art ผสมกับการตกแต่งกราฟฟิกแบบเรียบง่ายเพราะไม่ชอบอะไรที่ดูเยอะเกินไป และยังใช้ได้จริงในทุกสถานะการณ์", ["Ibispaint X", "Adobe Photoshop"]),
+        _w(drive("https://drive.google.com/file/d/13W_uay7vyBqyz3ovWqYAVXPP-zSaLNnP/view?usp=drivesdk"), "Logo glass Thantai and Tankun", ["Ibispaint X", "Adobe Photoshop"]),
     ]},
      {"name": "Shirt", "works": [
-        _w(drive("https://drive.google.com/file/d/1-lstl3pPdsggl_g5C6IQaB2WrQJrdEc_/view?usp=drivesdk"), "Takorai Games Sport", " ดิฉันได้รับมอยหมายให้ออกแบบเสื้อนักกีฬาตะโกรายเกมส์ของมหาวิทยาลัย โดยมีโจทย์กำหนดว่าต้องการให้สื่อความเป็นไทยผสมผสานกับวิทย์ยาศาสตร์ มีความโดดเด่นรู้ทันทีเมื่อเห็นว่านี่คือคณะวิทย์และเทคโนโลยี", ["Ibispaint X", "Canva"]),
-        _w(drive("https://drive.google.com/file/d/1x9oNkoHydN4rViewZ0khrFU6Xy0xLBKs/view?usp=drivesdk"), "Takorai Games Staff", "ดิฉันยังได้รับมอบบหมายให้ออกแบบเสื้อของสตาฟตะโกรายเกมส์ของทางคณะวิท์และเทคโนโลยี โดยมีโจทย์ให้ธีมสีคล้ายนักกีฬาแต่ต้องมองแล้วยกออกทันทีว่าใครคือสตาฟใครคือนักกีฬา", ["canva","Ibispaint X"]),
+        _w(drive("https://drive.google.com/file/d/1-lstl3pPdsggl_g5C6IQaB2WrQJrdEc_/view?usp=drivesdk"), "Takorai Games Sport", ["Ibispaint X", "Canva"]),
+        _w(drive("https://drive.google.com/file/d/1x9oNkoHydN4rViewZ0khrFU6Xy0xLBKs/view?usp=drivesdk"), "Takorai Games Staff", ["canva","Ibispaint X"]),
     ]},
 ]
 
@@ -105,7 +105,7 @@ ANIMATION = [
 
 # ---------- 2D Art ----------
 ART_TABS = {
-    "sketch": "Line Art",
+    "sketch": "Line & Sketch Art",
     "line": "2D Character Design",
     "color": "Coloring",
     "cg": "Full CG",
@@ -119,7 +119,7 @@ ARTS["sketch"] = [
     _w("/works/art-line-2.svg", "ลายเส้น 2", "คอนเซปต์สั้น", ["ps"], "รายละเอียดเต็ม"),
 ]
 
-ARTS["line"] = [
+ARTS["character"] = [
     _w(drive("https://drive.google.com/file/d/1v1rIeXDIfbRJEk0ypJDVa3y3wT54yxYX/view?usp=drivesdk"),"Krisonraajasri", "แทนไท เป็นชายหนุ่มที่ได้คอนเซปในการสร้างมาจาก ไกรสรราชสีห์ สัตว์จากตำนานป่าหิมพานต์ของไทย ดดยนำมาตีความให้อยู่ในลุกของชายหนุ่มวัยมหาลัยที่ใช้ชีวิตธรรมดาดูเป็นมิตรแต่ยังมีส่วนที่คงความเป็นไกรสรราชสีห์อยู่", ["Ibispaint X"]),
     _w(drive("https://drive.google.com/file/d/1FQPeflkchy9gHL5cQrhehp2Q6mukkNGA/view?usp=drivesdk"), "The God Of Truth", "อาเซน แฝดน้องที่ได้รับแรงบรรดาลใจในการสร้ามาจากเทพแห่งสัจจะ โดยการดีไซน์ให้มีลูกตาหลากหลายตตามตัวเพื่อแฝงความไว้ว่าไม่ว่าจะหลบซ่อนยังไงก็หนีไม่พ้นจากเขาอยู่ดี", ["Ibispaint X"]),
     _w(drive("https://drive.google.com/file/d/1V1L7Zz3V1H7toD7ndnMp95LSLpqh9sVH/view?usp=drivesdk"), "The Lord Of Chaos", "อาวิน แฝดพี่ที่ได้รับแรงบันดาลใจมาจากเจ้าแห่งความโกลาหล ซึ่งเดิมเคยเป็นแฝดพี่ของอาเซนและเป็นถึงเทพแห่งความเป็นระเบียบ แต่ด้วยความริษยาแฝดน้องที่มีแต่คนเอ็นดูและชามากกว่า จึงได้รวมหัวกับพวกปีศาจปั่นหัวล่อลวงให้พวกเทพหันมาสู้กัน จนสุดท้ายอาเซนได้รู้เข้าจึงต้องตัดใจแะขับไล่ผู้เป็นพี่ไปเพื่อปกป้องสมดุลบนแดนสวรรค์เอาไว้ก่อนจะแย่ไปยิ่งกว่านี้", ["Ibispaint X"]),
