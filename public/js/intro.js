@@ -20,7 +20,7 @@
   /* ---------- ตัวแปร ---------- */
   let W = 0, H = 0, stars = [], sparks = [], phase = 'load', phaseT = 0, p = 0, drag = null;
   const t0 = performance.now();
-  let ready = false;
+  let ready = false, bg = null, dust = [];
   setTimeout(() => ready = true, 800);
 
   function resize() {
@@ -33,9 +33,62 @@
         col: ['#ffffff', '#ffe27a', '#ffb3e0', '#bcd0ff'][i % 4], delay: (i * 150 + Math.random() * 250) / 1000, on: false
       }));
     }
+    try { buildBg(); } catch (e) { bg = null; }
     stars.forEach((s, i) => { s.ax = (i + .5) / stars.length * W + (s.i % 2 ? 14 : -14); if (!s.on) s.x = s.ax; });
   }
   addEventListener('resize', resize); resize();
+  addEventListener('error', () => setTimeout(finish, 1200));
+  setTimeout(finish, 12000);
+
+
+  /* ---------- ฉากอวกาศ (พื้นหลัง + ดาวระยิบ + ดาวเคราะห์ + HUD) ---------- */
+  function PL() { return { x: W * (W < 600 ? .78 : .84), y: H * (W < 600 ? .17 : .24), r: Math.min(W, H) * (W < 600 ? .07 : .095) }; }
+  function buildBg() {
+    const c = document.createElement('canvas'), r = Math.min(devicePixelRatio || 1, 2);
+    c.width = W * r; c.height = H * r; const x = c.getContext('2d'); x.scale(r, r);
+    const blob = (cx, cy, rad, col) => { const gr = x.createRadialGradient(cx, cy, 0, cx, cy, rad); gr.addColorStop(0, col); gr.addColorStop(1, 'transparent'); x.fillStyle = gr; x.fillRect(0, 0, W, H); };
+    blob(W * .18, H * .28, Math.max(W, H) * .55, 'rgba(255,46,166,.16)');
+    blob(W * .85, H * .75, Math.max(W, H) * .6, 'rgba(67,86,255,.2)');
+    blob(W * .5, H * .5, Math.max(W, H) * .45, 'rgba(138,61,255,.12)');
+    // ดาวเคราะห์มีวง
+    const P = PL();
+    const ring = (front) => { x.save(); x.translate(P.x, P.y); x.rotate(-.35); x.beginPath(); x.ellipse(0, 0, P.r * 1.95, P.r * .5, 0, front ? 0 : Math.PI, front ? Math.PI : 2 * Math.PI);
+      x.strokeStyle = 'rgba(255,190,235,.55)'; x.lineWidth = P.r * .16; x.shadowColor = '#ff2ea6'; x.shadowBlur = 12; x.stroke(); x.restore(); };
+    ring(false);
+    const pg = x.createRadialGradient(P.x - P.r * .4, P.y - P.r * .4, P.r * .1, P.x, P.y, P.r);
+    pg.addColorStop(0, '#ffd6f0'); pg.addColorStop(.45, '#c25bff'); pg.addColorStop(1, '#2a0f5e');
+    x.shadowColor = '#b35cff'; x.shadowBlur = P.r * .8; x.fillStyle = pg; x.beginPath(); x.arc(P.x, P.y, P.r, 0, 7); x.fill(); x.shadowBlur = 0;
+    x.save(); x.beginPath(); x.arc(P.x, P.y, P.r, 0, 7); x.clip(); x.fillStyle = 'rgba(20,6,60,.28)';
+    for (let i = -2; i <= 2; i++) x.fillRect(P.x - P.r, P.y + i * P.r * .3, P.r * 2, P.r * .09); x.restore();
+    ring(true);
+    // ดวงจันทร์เล็ก
+    const mx = W * .12, my = H * .8, mr = Math.min(W, H) * .035, mg = x.createRadialGradient(mx - mr * .3, my - mr * .3, 1, mx, my, mr);
+    mg.addColorStop(0, '#ffffff'); mg.addColorStop(1, '#6a77c9'); x.fillStyle = mg; x.shadowColor = '#8ea2ff'; x.shadowBlur = mr; x.beginPath(); x.arc(mx, my, mr, 0, 7); x.fill();
+    bg = c;
+    dust = Array.from({ length: W < 600 ? 90 : 170 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.5 + .3, ph: Math.random() * 6.3, sp: .8 + Math.random() * 2.4, col: ['#ffffff', '#ffe9a8', '#ffc2ec', '#b9ccff'][Math.random() * 4 | 0] }));
+  }
+  function scene(t, B) {
+    g.drawImage(bg, 0, 0, W, H);
+    for (const d of dust) { g.globalAlpha = .25 + .75 * (.5 + .5 * Math.sin(t * d.sp + d.ph)); g.fillStyle = d.col; g.fillRect(d.x, d.y, d.r, d.r); }
+    g.globalAlpha = 1;
+    // วงโคจรจางๆ + ดาวเทียม
+    const cx = W / 2, cy = B.y - H * .1;
+    g.lineWidth = 1; g.setLineDash([3, 9]);
+    [.22, .34].forEach((k, i) => { const rr = Math.min(W, H) * k * 1.5; g.strokeStyle = 'rgba(190,170,255,.18)'; g.beginPath(); g.ellipse(cx, cy, rr * 1.5, rr * .5, 0, 0, 7); g.stroke();
+      const a = t * (.5 - i * .22) + i * 2; g.fillStyle = i ? '#9fb4ff' : '#ff9ad8'; g.shadowColor = g.fillStyle; g.shadowBlur = 10;
+      g.beginPath(); g.arc(cx + Math.cos(a) * rr * 1.5, cy + Math.sin(a) * rr * .5, 3, 0, 7); g.fill(); g.shadowBlur = 0; });
+    g.setLineDash([]);
+    // กรอบมุม HUD
+    const m = 16, l = 26; g.strokeStyle = 'rgba(255,255,255,.4)'; g.lineWidth = 1.5; g.beginPath();
+    g.moveTo(m, m + l); g.lineTo(m, m); g.lineTo(m + l, m); g.moveTo(W - m - l, m); g.lineTo(W - m, m); g.lineTo(W - m, m + l);
+    g.moveTo(m, H - m - l); g.lineTo(m, H - m); g.lineTo(m + l, H - m); g.moveTo(W - m - l, H - m); g.lineTo(W - m, H - m); g.lineTo(W - m, H - m - l); g.stroke();
+    g.font = '600 11px Orbitron, monospace'; g.fillStyle = 'rgba(255,255,255,.55)'; g.textAlign = 'left'; g.fillText('MISSION // PORTFOLIO', m + 8, m + 30);
+    g.textAlign = 'right'; g.fillText('SECTOR 01', W - m - 8, m + 30);
+    // ข้อความสถานะ
+    const msg = p >= 100 ? 'READY FOR LAUNCH' : p > 75 ? 'ALMOST THERE' : p > 50 ? 'LOADING ASSETS' : p > 25 ? 'CHARTING THE STARS' : 'WARMING UP ENGINES';
+    g.textAlign = 'center'; g.font = '600 ' + (W < 600 ? 11 : 13) + 'px Orbitron, monospace'; g.fillStyle = '#ffd6f0'; g.shadowColor = '#ff2ea6'; g.shadowBlur = 10;
+    g.fillText(msg + '.'.repeat(p >= 100 ? 0 : Math.max(0, Math.floor(t * 3)) % 4), W / 2, B.y + 38); g.shadowBlur = 0; g.textAlign = 'left';
+  }
 
   /* ---------- ลากดาว ---------- */
   cv.addEventListener('pointerdown', e => {
@@ -99,6 +152,7 @@
     acc += dt; while (acc > 1 / 120) { physics(1 / 120, phase === 'rise' || phase === 'burst' || phase === 'fade'); acc -= 1 / 120; }
 
     g.clearRect(0, 0, W, H);
+    if (bg) { try { scene(t, B); } catch (e) { bg = null; } }
     // เชือก + ดาวห้อย
     for (const s of stars) {
       if (!s.on || s.y < -30) continue;
