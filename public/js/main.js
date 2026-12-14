@@ -381,12 +381,13 @@ fitText(); addEventListener('load', fitText); document.fonts?.ready.then(fitText
   function letters(el, cls) {
     const text = el.textContent.trim(); el.setAttribute('aria-label', text); el.textContent = '';
     el.classList.remove('reveal'); el.classList.add(cls);
-    const list = [];
+    const list = []; let word = null;
     [...text].forEach(c => {
-      if (c === ' ') { el.appendChild(document.createTextNode(' ')); return; }
+      if (c === ' ') { word = null; el.appendChild(document.createTextNode(' ')); return; }
+      if (!word) { word = make('span', { className: 'wd' }); el.appendChild(word); }
       const sp = make('span', { className: 'ch' });
       sp.setAttribute('aria-hidden', 'true');
-      list.push({ c, sp }); el.appendChild(sp);
+      list.push({ c, sp }); word.appendChild(sp);
     });
     return { text, list };
   }
@@ -566,7 +567,72 @@ fitText(); addEventListener('load', fitText); document.fonts?.ready.then(fitText
     watch(el, { enter, exit, reset: clear }, .5, .6);
   }
 
+
+  /* ---------- เอฟเฟคเสริมหัวข้อ Welcome: วงคลื่น + ละอองดาว + แสงวิ่งผ่านตัวอักษร + ดาวหาง + เส้นเรืองแสง ---------- */
+  function welcomeExtras(wl) {
+    const sec = wl.closest('.welcome') || wl.parentElement, layer = make('div', { className: 'wfx' });
+    sec.append(layer);
+    const gl = () => $$('.ch>.g', wl), N = () => gl().length;
+    const line = make('i', { className: 'wline' }); layer.append(line);
+    const center = () => { const a = sec.getBoundingClientRect(), b = wl.getBoundingClientRect(); return { x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2, w: b.width, h: b.height, bottom: b.bottom - a.top }; };
+    let timers = [];
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    const clear = () => { timers.forEach(clearTimeout); timers = []; layer.querySelectorAll('.fxp').forEach(n => n.remove()); wl.classList.remove('live'); line.getAnimations().forEach(a => a.cancel()); line.style.opacity = 0; };
+    clear();
+    const add = (cls, css) => { const n = make('i', { className: 'fxp ' + cls }); Object.assign(n.style, css); layer.append(n); return n; };
+
+    const enter = () => {
+      clear(); const c = center(), T = (N() - 1) * 75 + 1000;
+      // 1) วงคลื่นแผ่ออกจากกลางหัวข้อ
+      [0, 260, 520].forEach((dl, i) => {
+        const r = add('wring', { left: c.x + 'px', top: c.y + 'px', borderColor: ['#ff2ea6', '#8a3dff', '#19d3f0'][i] });
+        fin(r.animate([{ opacity: .9, transform: 'translate(-50%,-50%) scale(.05)' }, { opacity: 0, transform: `translate(-50%,-50%) scale(${Math.max(c.w * 1.05, 380) / 240})` }], { duration: 1500, delay: dl, easing: 'cubic-bezier(.1,.7,.2,1)', fill: 'both' })).then(() => r.remove());
+      });
+      // 2) ละอองดาวพุ่งออก
+      for (let i = 0; i < 34; i++) {
+        const z = rnd(4, 11), col = COLORS[i % COLORS.length], ang = rnd(0, 6.283), dist = rnd(.25, .62) * c.w * rnd(.6, 1) + 60;
+        const st = add('wspark', { left: c.x + 'px', top: c.y + 'px', width: z + 'px', height: z + 'px', background: col, boxShadow: `0 0 12px ${col}` });
+        if (i % 3 === 0) st.style.borderRadius = '50%'; else if (i % 3 === 1) st.style.clipPath = DIA;
+        fin(st.animate([{ opacity: 0, transform: 'translate(-50%,-50%) scale(0)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1.2)', offset: .12 },
+        { opacity: 0, transform: `translate(calc(-50% + ${Math.cos(ang) * dist}px),calc(-50% + ${Math.sin(ang) * dist * .55}px)) scale(.2) rotate(${rnd(-300, 300)}deg)` }],
+          { duration: rnd(1100, 1900), delay: rnd(0, 500), easing: 'ease-out', fill: 'both' })).then(() => st.remove());
+      }
+      // 3) แสงวิ่งผ่านตัวอักษรทีละตัว
+      later(() => gl().forEach((g, i) => g.animate([
+        { filter: 'brightness(1) drop-shadow(0 0 0 #19d3f000)', transform: 'translateY(0) scale(1)' },
+        { filter: 'brightness(2.2) drop-shadow(0 0 14px #19d3f0)', transform: 'translateY(-9px) scale(1.08)', offset: .35 },
+        { filter: 'brightness(1) drop-shadow(0 0 0 #19d3f000)', transform: 'translateY(0) scale(1)' }
+      ], { duration: 700, delay: i * 70, easing: 'ease-in-out' })), T + 100);
+      // 4) ดาวหางพาดผ่าน
+      [0, 1].forEach(k => later(() => {
+        const y = c.y + (k ? .35 : -.4) * c.h, cm = add('wcomet', { top: y + 'px', left: '0px', width: '220px' });
+        const from = k ? c.x + c.w * .75 : c.x - c.w * .75;
+        fin(cm.animate([{ opacity: 0, transform: `translate(${from}px,0) rotate(${k ? 200 : -12}deg)` }, { opacity: 1, offset: .15 }, { opacity: 0, transform: `translate(${from + (k ? -1 : 1) * c.w * 1.1}px,${k ? -40 : 50}px) rotate(${k ? 200 : -12}deg)` }],
+          { duration: 1100, easing: 'ease-in', fill: 'both' })).then(() => cm.remove());
+      }, T - 200 + k * 380));
+      // 5) เส้นเรืองแสงใต้หัวข้อ ขยายจากกลาง
+      later(() => {
+        line.style.top = c.bottom + 4 + 'px'; line.style.left = c.x + 'px'; line.style.opacity = 1;
+        line.animate([{ transform: 'translateX(-50%) scaleX(0)' }, { transform: 'translateX(-50%) scaleX(1)' }], { duration: 900, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
+        line.style.width = Math.min(c.w * .7, 620) + 'px';
+      }, T - 300);
+      // 6) หายใจเรืองแสงเบาๆ ต่อเนื่อง
+      later(() => wl.classList.add('live'), T + 900);
+    };
+    const exit = () => {
+      wl.classList.remove('live'); const c = center();
+      line.animate([{ transform: 'translateX(-50%) scaleX(1)', opacity: 1 }, { transform: 'translateX(-50%) scaleX(0)', opacity: 0 }], { duration: 500, fill: 'both' });
+      for (let i = 0; i < 18; i++) {
+        const z = rnd(3, 8), col = COLORS[i % COLORS.length];
+        const st = add('wspark', { left: c.x + rnd(-.45, .45) * c.w + 'px', top: c.y + 'px', width: z + 'px', height: z + 'px', background: col, boxShadow: `0 0 10px ${col}`, borderRadius: '50%' });
+        fin(st.animate([{ opacity: 1, transform: 'translate(-50%,-50%)' }, { opacity: 0, transform: `translate(-50%,${rnd(60, 190)}px) scale(.2)` }], { duration: rnd(700, 1300), delay: rnd(0, 250), easing: 'ease-in', fill: 'both' })).then(() => st.remove());
+      }
+    };
+    watch(wl, { enter, exit, reset: clear }, .5, .6);
+  }
+
   /* ---------- เริ่มใช้งาน ---------- */
+  const wl = $('#welcome .wl'); if (wl) { morphHeading(wl); welcomeExtras(wl); }
   const k = $('.about .kicker'), h3 = $('.about-box h3'), ab = $('.about-box'), sk = $('.about-box .skills');
   if (k) morphHeading(k);
   if (h3) morphHeading(h3);
