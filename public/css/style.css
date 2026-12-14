@@ -364,3 +364,4 @@ background:conic-gradient(from var(--a),#ff2ea633 0 55%,#ff2ea6 74%,#fff 78%,#ff
 html,body{overflow-x:clip;max-width:100%}
 .welcome{overflow:clip}
 .wfx{overflow:hidden}
+.wl{font-size:clamp(34px,5.6vw,100px);max-width:11.5em;margin-inline:auto;text-wrap:balance;line-height:1.35;letter-spacing:.07em;word-spacing:.18em}
