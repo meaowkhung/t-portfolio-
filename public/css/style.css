@@ -349,3 +349,14 @@ background:conic-gradient(from var(--a),#ff2ea633 0 55%,#ff2ea6 74%,#fff 78%,#ff
 .wl,.about .kicker,.about .about-box h3,.title,.hero h1{font-family:"Audiowide","Chakra Petch",sans-serif;font-weight:400;letter-spacing:.03em}
 .wl{font-size:clamp(34px,5.6vw,100px)}
 #intro{display:none!important}
+
+/* ===== เอฟเฟคเสริมหัวข้อ Welcome ===== */
+.welcome{position:relative}
+.wfx{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:2}
+.wfx .fxp{position:absolute;display:block}
+.wring{width:240px;height:240px;border:2px solid #ff2ea6;border-radius:50%;box-shadow:0 0 16px #ff2ea6aa}
+.wspark{display:block}
+.wcomet{height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#ffffffcc 70%,#fff);box-shadow:0 0 14px #19d3f0,0 0 30px #8a3dff;transform-origin:100% 50%}
+.wline{position:absolute;display:block;height:3px;border-radius:3px;opacity:0;transform:translateX(-50%) scaleX(0);background:linear-gradient(90deg,transparent,#ff2ea6,#8a3dff,#19d3f0,transparent);box-shadow:0 0 16px #ff2ea6,0 0 34px #8a3dff88}
+.wl.live{animation:wlGlow 3.4s ease-in-out infinite}
+@keyframes wlGlow{0%,100%{text-shadow:0 0 26px #ff2ea688}50%{text-shadow:0 0 14px #fff6,0 0 40px #ff2ea6,0 0 90px #8a3dff99}}
