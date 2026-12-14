@@ -12,7 +12,7 @@
   function finish() {
     if (finished) return; finished = true;
     L.remove(); intro.hidden = true; root.classList.remove('intro-lock');
-    window.scrollTo(0, 0); window.__introDone = true; dispatchEvent(new Event('introdone'));
+    if (!window.__introDone) { window.scrollTo(0, 0); window.__introDone = true; dispatchEvent(new Event('introdone')); }
   }
   document.getElementById('skip').addEventListener('click', finish);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
@@ -92,7 +92,7 @@
       if (p >= 99.9) { p = 100; pctEl.textContent = 100; phase = 'hold'; phaseT = now; }
     } else if (phase === 'hold' && now - phaseT > 350) { phase = 'rise'; phaseT = now; }
     else if (phase === 'rise' && now - phaseT > 800) { phase = 'burst'; phaseT = now; pctBox.classList.add('gone'); }
-    else if (phase === 'burst' && now - phaseT > 850) { phase = 'fade'; phaseT = now; L.classList.add('out'); startIntro(); setTimeout(() => L.remove(), 700); }
+    else if (phase === 'burst' && now - phaseT > 850) { phase = 'fade'; phaseT = now; L.classList.add('out'); root.classList.remove('intro-lock'); window.scrollTo(0, 0); window.__introDone = true; dispatchEvent(new Event('introdone')); setTimeout(finish, 750); }
     if (phase === 'fade' && now - phaseT > 700) return;
 
     for (const s of stars) if (!s.on && t >= s.delay) { s.on = true; s.x = s.ax; s.y = -20; }
