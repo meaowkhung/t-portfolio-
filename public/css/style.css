@@ -360,3 +360,7 @@ background:conic-gradient(from var(--a),#ff2ea633 0 55%,#ff2ea6 74%,#fff 78%,#ff
 .wline{position:absolute;display:block;height:3px;border-radius:3px;opacity:0;transform:translateX(-50%) scaleX(0);background:linear-gradient(90deg,transparent,#ff2ea6,#8a3dff,#19d3f0,transparent);box-shadow:0 0 16px #ff2ea6,0 0 34px #8a3dff88}
 .wl.live{animation:wlGlow 3.4s ease-in-out infinite}
 @keyframes wlGlow{0%,100%{text-shadow:0 0 26px #ff2ea688}50%{text-shadow:0 0 14px #fff6,0 0 40px #ff2ea6,0 0 90px #8a3dff99}}
+/* กันหน้าจอหด/ขยายจากเอฟเฟคที่ล้นขอบจอ */
+html,body{overflow-x:clip;max-width:100%}
+.welcome{overflow:clip}
+.wfx{overflow:hidden}
