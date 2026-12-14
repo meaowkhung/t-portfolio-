@@ -348,3 +348,4 @@ background:conic-gradient(from var(--a),#ff2ea633 0 55%,#ff2ea6 74%,#fff 78%,#ff
 /* ===== ฟอนต์หัวข้อใหญ่: Audiowide (กราฟิก ล้ำ แต่ยังอ่านง่าย) ===== */
 .wl,.about .kicker,.about .about-box h3,.title,.hero h1{font-family:"Audiowide","Chakra Petch",sans-serif;font-weight:400;letter-spacing:.03em}
 .wl{font-size:clamp(34px,5.6vw,100px)}
+#intro{display:none!important}
