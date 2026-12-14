@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ d.NAME }} | Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800;900&family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans+Thai:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800;900&family=Audiowide&family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans+Thai:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/vendor/css/all.min.css">
 <link rel="stylesheet" href="/css/style.css">
 </head>
@@ -23,7 +23,7 @@
 <canvas id="sparks" aria-hidden="true"></canvas>
 
 <nav class="nav">
-  <a href="#{{ 'home' if d.SHOW_HELLO else 'about' }}">Home</a><a href="#about">About</a><a href="#graphic">Graphic</a>
+  <a href="#{{ 'home' if d.SHOW_HELLO else 'welcome' }}">Home</a><a href="#about">About</a><a href="#graphic">Graphic</a>
   <a href="#motion">Motion</a><a href="#animation">Animation</a><a href="#art">2D Art</a>
 </nav>
 
@@ -35,6 +35,8 @@
   <a class="down" href="#about" aria-label="เลื่อนลง"><i class="fa-solid fa-chevron-down"></i></a>
 </section>
 {% endif %}
+
+<section id="welcome" class="welcome"><h1 class="wl">Welcome To Portfolio</h1></section>
 
 <section id="about" class="about">
   <div class="about-box reveal">
