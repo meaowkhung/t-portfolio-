@@ -99,6 +99,7 @@ if (photo.complete && !photo.naturalWidth) photoFail();
 
   function frame(t) {
     const dt = Math.min((t - last) / 1000, .033); last = t;
+    if (document.hidden || (started && !inView && !drag && Math.abs(vx) + Math.abs(vy) + Math.abs(vr) < 1)) { requestAnimationFrame(frame); return; }
     if (!started && inView && window.__introDone) { started = true; stage.classList.add('dropped'); vx = calm ? 0 : 260; if (calm) y = 0; }
     if (started && !drag) {
       vx += (-38 * x - 2.1 * vx) * dt; vy += (-110 * y - 9 * vy) * dt;
@@ -640,4 +641,142 @@ fitText(); addEventListener('load', fitText); document.fonts?.ready.then(fitText
   if (sk) stagger(sk, 'li');
   const gt = $('#graphic .title'); if (gt) titleDraw(gt);
   const fo = $('#graphic .folders'); if (fo) stagger(fo, '.folder', 2600);
+})();
+
+
+/* ===== แถบความคืบหน้าการเลื่อน + เมนูไฮไลต์ตามหัวข้อที่อ่านอยู่ (เบา ใช้ได้ทุกเครื่อง) ===== */
+(() => {
+  const bar = document.createElement('div'); bar.id = 'prog'; bar.setAttribute('aria-hidden', 'true'); document.body.append(bar);
+  let tick = false;
+  const upd = () => { tick = false; const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+  const links = [...document.querySelectorAll('.nav a[href^="#"]')];
+  const map = new Map(); links.forEach(a => { const id = a.getAttribute('href').slice(1), el = document.getElementById(id); if (el) map.set(el, a); });
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.remove('on')); map.get(e.target).classList.add('on'); } });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  map.forEach((_, el) => io.observe(el));
+})();
+
+/* ======================================================================
+   ลูกเล่นเสริมแบบเบา (ไม่แลค): แถบความคืบหน้า, เมนูไฮไลต์ตามส่วนที่อยู่, แสงตามเมาส์บนการ์ด,
+   เส้นคั่นส่วน, ปุ่มกลับขึ้นบน — ทุกอย่างใช้ transform/opacity, ปิดเองเมื่อเครื่องเบาหรือเลือกลดแอนิเมชัน
+   ====================================================================== */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const lite = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const mk = (tag, cls, html) => { const n = document.createElement(tag); n.className = cls; if (html) n.innerHTML = html; return n; };
+
+  // 1) แถบความคืบหน้าการเลื่อน
+  const bar = mk('div', 'sp-bar'); bar.setAttribute('aria-hidden', 'true'); document.body.append(bar);
+  // 6) ปุ่มกลับขึ้นบน
+  const up = mk('button', 'sp-up', '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l5 9h-3.4v6h-3.2v-6H7z" fill="currentColor"/></svg>');
+  up.type = 'button'; up.setAttribute('aria-label', 'กลับขึ้นบน'); document.body.append(up);
+  up.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+  let tick = false;
+  const onScroll = () => {
+    if (tick) return; tick = true;
+    requestAnimationFrame(() => {
+      tick = false;
+      const h = document.documentElement.scrollHeight - innerHeight, y = scrollY;
+      bar.style.transform = `scaleX(${h > 0 ? Math.min(1, y / h) : 0})`;
+      up.classList.toggle('show', y > innerHeight * .8);
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // 2) เมนูไฮไลต์ตามส่วนที่กำลังดู
+  const links = [...document.querySelectorAll('.nav a[href^="#"]')], map = new Map();
+  links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) map.set(s, a); });
+  if (map.size && 'IntersectionObserver' in window) {
+    const vis = new Map();
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => vis.set(e.target, e.isIntersecting ? e.intersectionRatio : 0));
+      let best = null, bv = 0; vis.forEach((v, k) => { if (v > bv) { bv = v; best = k; } });
+      links.forEach(a => a.classList.toggle('now', best && map.get(best) === a));
+    }, { rootMargin: '-35% 0px -35% 0px', threshold: [0, .1, .3, .6, 1] });
+    map.forEach((_, s) => io.observe(s));
+  }
+
+  // 4) เส้นคั่นส่วนที่มีดาว
+  ['graphic', 'motion', 'animation', 'art'].forEach(id => {
+    const s = document.getElementById(id); if (!s) return;
+    const d = mk('div', 'sdiv reveal', '<i></i><b>✦</b><i></i>'); d.setAttribute('aria-hidden', 'true'); s.before(d);
+  });
+
+  // 3) แสงตามเมาส์บนการ์ด (เฉพาะเครื่องที่มีเมาส์ และไม่ใช่เครื่องเบา)
+  if (fine && !lite) {
+    document.querySelectorAll('.screen, .work, .art-card .pic').forEach(el => {
+      el.classList.add('spot');
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }, { passive: true });
+    });
+  }
+})();
+
+/* ======================================================================
+   ลูกเล่นเพิ่ม (เบา): ตัวอักษรวิ่งบอกสิ่งที่ทำ, ลูกศร SCROLL, เนบิวลาขยับตามการเลื่อน,
+   ยานบินผ่านท้ายหน้า, การ์ดลอยเมื่อชี้  — ใช้ transform/opacity, เครื่องเบาจะปิดส่วนที่หนักเอง
+   ====================================================================== */
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lite = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  const mk = (tag, cls, html) => { const n = document.createElement(tag); n.className = cls; if (html) n.innerHTML = html; return n; };
+  const ROLES = ['Graphic Design', 'Motion Graphic', '2D Animation', '2D Art'];
+
+  // 1) บรรทัดย่อยใต้ Welcome: พิมพ์ → ค้าง → ลบ วนไปทีละสิ่งที่ทำ
+  const wl = document.querySelector('#welcome .wl');
+  if (wl) {
+    const sub = mk('p', 'wsub'); sub.setAttribute('aria-label', ROLES.join(' · '));
+    const txt = mk('span', 'wsub-t'); sub.append(txt, mk('span', 'wsub-c')); wl.after(sub);
+    if (calm) { txt.textContent = ROLES.join(' · '); }
+    else {
+      let ri = 0, ci = 0, dir = 1, on = true;
+      new IntersectionObserver(es => { on = es[es.length - 1].isIntersecting; }, { threshold: 0 }).observe(sub);
+      const step = () => {
+        if (!on || document.hidden) return setTimeout(step, 600);
+        const w = ROLES[ri];
+        if (dir > 0) { ci++; txt.textContent = w.slice(0, ci); if (ci >= w.length) { dir = -1; return setTimeout(step, 1700); } return setTimeout(step, 70); }
+        ci--; txt.textContent = w.slice(0, Math.max(ci, 0));
+        if (ci <= 0) { dir = 1; ri = (ri + 1) % ROLES.length; return setTimeout(step, 350); }
+        setTimeout(step, 32);
+      };
+      addEventListener('introdone', () => setTimeout(step, 2600), { once: true });
+      if (window.__introDone) setTimeout(step, 2600);
+    }
+  }
+
+  // 2) ลูกศร SCROLL ใต้ Welcome (หายเมื่อเริ่มเลื่อน)
+  const sec = document.getElementById('welcome');
+  if (sec) {
+    const h = mk('div', 'shint', '<span class="mouse"><i></i></span><em>SCROLL</em><span class="chev"></span>');
+    h.setAttribute('aria-hidden', 'true'); sec.append(h);
+    const chk = () => h.classList.toggle('gone', scrollY > 60);
+    addEventListener('scroll', chk, { passive: true }); chk();
+  }
+
+  // 3) เนบิวลาหลังเว็บ ขยับช้ากว่าการเลื่อนเล็กน้อย (เครื่องเบา/ลดการเคลื่อนไหวจะไม่ใช้)
+  if (!calm && !lite && !document.getElementById('bg-video')) {
+    const a = mk('div', 'neb a'), b = mk('div', 'neb b'); document.body.prepend(b); document.body.prepend(a);
+    let tick = false;
+    const mv = () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; const y = scrollY; a.style.transform = `translate3d(0,${-y * .06}px,0)`; b.style.transform = `translate3d(0,${y * .09}px,0)`; }); };
+    addEventListener('scroll', mv, { passive: true });
+  }
+
+  // 4) ยานบินผ่านท้ายหน้าตอนเลื่อนถึง
+  const ft = document.querySelector('footer');
+  if (ft && !calm) {
+    const rk = mk('span', 'frocket', '<svg viewBox="0 0 64 24" width="64" height="24"><defs><linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="#ff2ea6" stop-opacity="0"/><stop offset="1" stop-color="#ffd23f"/></linearGradient></defs><path d="M0 12H20" stroke="url(#fl)" stroke-width="5" stroke-linecap="round"/><path d="M20 5l22 0q14 1 22 7q-8 6-22 7l-22 0q3-7 0-14z" fill="#fff"/><path d="M28 8h10v8H28z" fill="#8a3dff"/><circle cx="48" cy="12" r="3.2" fill="#19d3f0"/><path d="M20 5l-5-3v6zM20 19l-5 3v-6z" fill="#ff2ea6"/></svg>');
+    rk.setAttribute('aria-hidden', 'true'); ft.append(rk);
+    let busy = false;
+    new IntersectionObserver(es => {
+      if (!es[es.length - 1].isIntersecting || busy) return; busy = true;
+      const W = ft.clientWidth;
+      rk.animate([{ transform: `translateX(-90px)`, opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .88 }, { transform: `translateX(${W + 40}px)`, opacity: 0 }], { duration: Math.max(2600, W * 2.2), easing: 'ease-in-out' }).finished.catch(() => { }).then(() => setTimeout(() => { busy = false; }, 6000));
+    }, { threshold: .6 }).observe(ft);
+  }
 })();
