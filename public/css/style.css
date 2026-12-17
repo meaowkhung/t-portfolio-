@@ -365,3 +365,53 @@ html,body{overflow-x:clip;max-width:100%}
 .welcome{overflow:clip}
 .wfx{overflow:hidden}
 .wl{font-size:clamp(34px,5.6vw,100px);max-width:11.5em;margin-inline:auto;text-wrap:balance;line-height:1.35;letter-spacing:.07em;word-spacing:.18em}
+
+/* ===== แถบความคืบหน้า + เมนูที่กำลังอ่านอยู่ ===== */
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#ff2ea6,#8a3dff,#19d3f0);box-shadow:0 0 10px #ff2ea6;pointer-events:none;will-change:transform}
+.nav a{transition:color .25s,text-shadow .25s}
+.nav a.on{color:#fff;text-shadow:0 0 10px #ff2ea6,0 0 22px #8a3dff}
+.nav a:hover{text-shadow:0 0 10px #19d3f0}
+@media (hover:none){.nav a:hover{text-shadow:none}}
+
+/* ===== ลูกเล่นเสริมแบบเบา ===== */
+.sp-bar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:50;transform-origin:0 50%;transform:scaleX(0);pointer-events:none;
+background:linear-gradient(90deg,var(--pink),var(--violet),#19d3f0);box-shadow:0 0 10px var(--pink)}
+.nav a{transition:background .25s,box-shadow .25s,color .25s}
+.nav a.now{background:linear-gradient(90deg,#ff2ea655,#4356ff55);box-shadow:0 0 0 1px #ff2ea688,0 0 14px #ff2ea655}
+.sp-up{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:14;width:42px;height:42px;border-radius:50%;
+display:grid;place-items:center;color:#fff;background:#0b0618cc;border:1px solid #ff2ea6aa;box-shadow:0 0 16px #ff2ea655;
+opacity:0;transform:translateY(14px) scale(.8);pointer-events:none;transition:opacity .3s,transform .3s}
+.sp-up.show{opacity:1;transform:none;pointer-events:auto}
+.sp-up:hover{background:linear-gradient(135deg,var(--pink),var(--blue))}
+.sdiv{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px auto;max-width:560px;width:80%;color:#ffd6f0}
+.sdiv i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#ff2ea6aa,transparent)}
+.sdiv b{font-size:14px;text-shadow:0 0 10px #ff2ea6,0 0 22px #8a3dff;font-weight:400}
+.spot{position:relative}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+background:radial-gradient(200px circle at var(--mx,50%) var(--my,50%),#ffffff2e,#ff2ea61a 45%,transparent 70%)}
+.spot:hover::after{opacity:1}
+
+/* ===== ลูกเล่นเพิ่ม: บรรทัดย่อย Welcome, SCROLL, เนบิวลา, ยาน, การ์ดลอย ===== */
+.wsub{margin:34px 0 0;min-height:1.7em;font:500 clamp(13px,1.9vw,24px)/1.5 "Chakra Petch",var(--head),sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#ffd6f0;text-shadow:0 0 10px #ff2ea6,0 0 26px #8a3dff88;text-align:center}
+.wsub-c{display:inline-block;width:2px;height:1.05em;margin-left:.3em;vertical-align:-.15em;background:#19d3f0;box-shadow:0 0 8px #19d3f0;animation:wcaret 1s steps(1) infinite}
+@keyframes wcaret{50%{opacity:0}}
+.shint{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:6px;color:#ffffffaa;pointer-events:none;transition:opacity .5s}
+.shint.gone{opacity:0}
+.shint em{font:600 11px "Chakra Petch",var(--head),sans-serif;letter-spacing:.34em;padding-left:.34em;font-style:normal}
+.shint .mouse{width:22px;height:34px;border:2px solid #ffffffaa;border-radius:12px;position:relative;box-shadow:0 0 12px #ff2ea655}
+.shint .mouse i{position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#ff6ac6;box-shadow:0 0 8px #ff2ea6;animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+.shint .chev{width:10px;height:10px;border-right:2px solid #ff6ac6;border-bottom:2px solid #ff6ac6;rotate:45deg;animation:chev 1.6s ease-in-out infinite}
+@keyframes chev{0%,100%{opacity:.2;translate:0 -3px}50%{opacity:1;translate:0 3px}}
+.neb{position:fixed;left:-10vw;width:120vw;height:70vh;z-index:-1;pointer-events:none;will-change:transform}
+.neb.a{top:5vh;background:radial-gradient(ellipse at 25% 40%,#ff2ea622,transparent 60%)}
+.neb.b{top:45vh;background:radial-gradient(ellipse at 75% 50%,#4356ff26,transparent 60%),radial-gradient(ellipse at 40% 70%,#8a3dff1c,transparent 55%)}
+footer{position:relative;overflow:hidden;background:linear-gradient(90deg,#ffffff99,#ff6ac6,#19d3f0,#ffffff99);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fshine 6s linear infinite}
+@keyframes fshine{to{background-position:-200% 0}}
+.frocket{position:absolute;left:0;top:50%;margin-top:-12px;opacity:0;pointer-events:none;-webkit-text-fill-color:initial;filter:drop-shadow(0 0 8px #ff2ea6)}
+@media (hover:hover) and (pointer:fine){
+ .clip-card,.art-card{transition:translate .3s,box-shadow .3s}
+ .clip-card:hover,.art-card:hover{translate:0 -6px}
+ .clip-card:hover{box-shadow:0 0 0 1px #ff2ea688,0 14px 34px #8a3dff44}
+}
+html.lite .neb{display:none}
