@@ -40,7 +40,10 @@ SKILLS = {
     "ps": {"name": "Adobe Photoshop", "icon": "fa-solid fa-image", "img": ""},
     "canva": {"name": "Canva", "icon": "fa-solid fa-shapes", "img": ""},
     "capcut": {"name": "CapCut", "icon": "fa-solid fa-scissors", "img": ""},
+    "allight": {"name": "Allight Motion", "icon": "fa-solid fa-scissors", "img": ""},
     "graphic": {"name": "Graphic Design", "icon": "fa-solid fa-bezier-curve", "img": ""},
+    "info": {"name": "InfoGraphic", "icon": "fa-solid fa-bezier-curve", "img": ""},
+    "typography": {"name": "Typography", "icon": "fa-solid fa-scissors", "img": ""},
     "motion": {"name": "Motion Graphic", "icon": "fa-solid fa-wand-magic-sparkles", "img": ""},
     "anim": {"name": "2D Animation", "icon": "fa-solid fa-film", "img": ""},
     "art": {"name": "2D Art", "icon": "fa-solid fa-paintbrush", "img": ""},
@@ -66,19 +69,23 @@ def _w(img, title, concept="", apps=None, detail=""):
 
 # ---------- Graphic design (โฟลเดอร์ 5 หมวด) ----------
 GRAPHIC_FOLDERS = [
-    {"name": "Graphic Design", "works": [
+    {"name": "Graphic", "works": [
         _w("/works/graphic-wide-1.svg", "ผลงาน 1", ["ps", "canva"]),
         _w("/works/graphic-wide-2.svg", "ผลงาน 2", ["ps"]),
     ]},
-    {"name": "Signs & Promote", "works": [
+    {"name": "Infographic", "works": [
         _w(drive("https://drive.google.com/file/d/1XrJWJHxpIIts75x4ButNoSKupvRdpj3b/view?usp=drivesdk"), "Digital Learning", ["canva"]),
         _w(drive("https://drive.google.com/file/d/1_zDQmWayAxB3JWY3_diI_XdeGCdDyVRz/view?usp=drivesdk"), "Scoreboard FOOTBALL", ["Adobe Photoshop", "canva"]),
     ]},
-    {"name": "Posters", "works": [
+     {"name": "Infographic AD", "works": [
+        _w(drive("https://drive.google.com/file/d/1XrJWJHxpIIts75x4ButNoSKupvRdpj3b/view?usp=drivesdk"), "Digital Learning", ["canva"]),
+        _w(drive("https://drive.google.com/file/d/1_zDQmWayAxB3JWY3_diI_XdeGCdDyVRz/view?usp=drivesdk"), "Scoreboard FOOTBALL", ["Adobe Photoshop", "canva"]),
+    ]},
+    {"name": "Banner", "works": [
         _w("/works/graphic-tall-1.svg", "โปสเตอร์ 1", "เขียนคอนเซปต์ของงานตรงนี้", ["ps"]),
         _w("/works/graphic-tall-2.svg", "โปสเตอร์ 2", "เขียนคอนเซปต์ของงานตรงนี้", ["canva"]),
     ]},
-    {"name": "My Shop", "works": [
+    {"name": "Premium Graphics", "works": [
         _w(drive("https://drive.google.com/file/d/108ytAVNsC7iOqjhtnu9x5GCXczL7t5gA/view?usp=drivesdk"), "My Poster promote CMS", ["canva","Ibispaint X"]),
     ]},
     {"name": "Logo", "works": [
